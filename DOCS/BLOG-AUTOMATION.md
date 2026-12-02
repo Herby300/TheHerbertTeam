@@ -45,8 +45,8 @@ Check that every internal link exists in `src/pages/` or `src/content/blog/` bef
 ```
 ---
 title: '<the question, as the headline>'
-seoTitle: '<under 60 characters>'
-description: '<under 160 characters, answers the question>'
+seoTitle: '<under 42 characters; the site adds " | The Herbert Team">'
+description: '<140 to 160 characters, answers the question>'
 pubDate: YYYY-MM-DD
 category: '<from the table above>'
 image: '/images/blog/<slug>.webp'
