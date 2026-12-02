@@ -10,7 +10,8 @@ Usage (from the repo root):
       --point "Your parents' situation decides the loan type" \
       --out public/images/blog/buy-a-home-for-your-parents.webp
 
---day picks the theme label and accent color: tue, wed, thu, fri.
+--day picks the theme label and accent color: tue, wed, thu, fri, or basics
+(a general "Mortgage Basics" label for posts outside the weekday themes).
 Give 2 or 3 --point lines, each under about 45 characters.
 """
 import argparse, os, tempfile
@@ -24,6 +25,7 @@ THEMES = {
     "wed": ("WEALTH BUILDING WEDNESDAY", "#34D399"),
     "thu": ("DIVORCE MORTGAGE THURSDAY", "#A78BFA"),
     "fri": ("FRONT DOOR FRIDAY", "#FBBF24"),
+    "basics": ("MORTGAGE BASICS", "#0698F8"),
 }
 
 def ttf(woff2):
