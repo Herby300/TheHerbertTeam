@@ -1,0 +1,54 @@
+# Publishes approved blog posts on their publish date.
+#
+# How it works:
+#   1. A blog post arrives as a pull request (for example the Monday rate report,
+#      opened by the Sunday scheduled task). Vercel builds a preview for it.
+#   2. Jason reviews the preview and adds the label "ready-to-publish".
+#   3. Every weekday morning (about 6 a.m. Central) this workflow merges each
+#      labeled pull request whose post pubDate is today or earlier (Central time).
+#      Vercel then deploys main, and the post is live.
+#   A label added on or after the publish date merges right away.
+#
+# A pull request is skipped (and left open) when it has no new post, the post
+# is marked draft: true, its pubDate is in the future, or its checks are failing
+# or still running. Run it by hand from the Actions tab with "dry run" to see
+# what it would do without merging anything.
+
+name: Publish approved posts
+
+on:
+  schedule:
+    # 11:05 and 12:05 UTC cover 6:05 a.m. Central in both daylight and standard time.
+    - cron: '5 11 * * 1-5'
+    - cron: '5 12 * * 1-5'
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only report what would be merged'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: publish-approved-posts
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'pull_request' || github.event.label.name == 'ready-to-publish'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Merge posts that are due
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: bash scripts/publish-approved-posts.sh
