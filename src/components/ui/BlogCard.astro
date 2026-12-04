@@ -31,13 +31,13 @@ const href = `/blog/${slug}/`;
 
 <article
   class:list={[
-    'group flex h-full flex-col overflow-hidden rounded-card border border-silver-light bg-white shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover',
+    'group relative flex h-full flex-col overflow-hidden rounded-card border border-silver-light bg-white shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover focus-within:ring-2 focus-within:ring-brandblue focus-within:ring-offset-2',
     featured ? 'md:flex-row' : '',
     className,
   ]}
   data-category={category}
 >
-  <a href={href} class:list={['block shrink-0 overflow-hidden', featured ? 'md:w-1/2' : '']} tabindex="-1" aria-hidden="true">
+  <div class:list={['shrink-0 overflow-hidden', featured ? 'md:w-1/2' : '']}>
     <img
       src={image}
       alt=""
@@ -49,7 +49,7 @@ const href = `/blog/${slug}/`;
         'aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105',
       ]}
     />
-  </a>
+  </div>
   <div class="flex flex-1 flex-col p-6 md:p-7">
     <div class="flex flex-wrap items-center gap-3 text-sm">
       <span class="rounded-full bg-brandblue-soft px-3 py-1 font-heading text-[0.75rem] font-semibold uppercase tracking-wide text-navy">
@@ -59,10 +59,14 @@ const href = `/blog/${slug}/`;
       {readTime && <span class="text-graytext">· {readTime} min read</span>}
     </div>
     <h3 class:list={['mt-4 font-heading font-bold text-navy', featured ? 'text-h3' : 'text-lg']}>
-      <a href={href} class="transition-colors hover:text-brandblue-text">{title}</a>
+      <!-- One link per card. The ::after layer stretches it over the whole card, so the image and "Read the article" are clickable too. -->
+      <a
+        href={href}
+        class="transition-colors after:absolute after:inset-0 after:content-[''] hover:text-brandblue-text focus:outline-none group-hover:text-brandblue-text"
+      >{title}</a>
     </h3>
     <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-graytext">{description}</p>
-    <span class="mt-5 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-brandblue-text">
+    <span class="mt-5 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-brandblue-text" aria-hidden="true">
       Read the article
       <Icon name="arrow-right" size={16} class="transition-transform duration-200 group-hover:translate-x-1" />
     </span>
