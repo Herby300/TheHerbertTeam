@@ -1,13 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import Section from '../Section.astro';
 import Button from '../Button.astro';
 import { site } from '../../data/site';
-import headshotLarge from '../../assets/images/jason-headshot-large.webp';
 ---
 
 <Section bg="offwhite" id="why-me">
-  <div class="grid items-start gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+  <div class="mx-auto max-w-3xl">
     <div class="reveal">
       <h2 class="text-h2 text-navy">Getting a Mortgage Shouldn&rsquo;t Feel Like Being Judged.</h2>
 
@@ -47,37 +45,9 @@ import headshotLarge from '../../assets/images/jason-headshot-large.webp';
       </Button>
     </div>
 
-    {/*
-      No .reveal here: opacity:0 + IntersectionObserver was delaying paint of this large
-      headshot (and can dominate mobile LCP). Image stays lazy; visible as soon as it loads.
-    */}
-    <div class="relative mx-auto w-full max-w-md lg:max-w-none">
-      <div
-        class="absolute -bottom-5 -left-5 h-full w-full rounded-card bg-navy sm:-bottom-6 sm:-left-6"
-        aria-hidden="true"
-      >
-      </div>
-      <Image
-        src={headshotLarge}
-        alt={`${site.advisor}, ${site.positioning}, in Cedar Park, Texas`}
-        widths={[280, 360, 480, 560, 744, 1000]}
-        sizes="(max-width: 639px) min(100vw - 2.5rem, 28rem), (max-width: 1023px) min(100vw - 3rem, 28rem), min(40vw, 28rem)"
-        width={1000}
-        height={1250}
-        loading="lazy"
-        decoding="async"
-        format="webp"
-        quality={70}
-        class="relative aspect-[4/5] w-full rounded-card bg-gradient-to-b from-silver-light to-white object-cover shadow-card-hover"
-      />
-      <div
-        class="relative mt-6 rounded-card border border-silver-light bg-white p-6 shadow-card sm:absolute sm:-bottom-8 sm:right-4 sm:mt-0 sm:max-w-[16rem]"
-      >
-        <p class="font-heading text-3xl font-extrabold text-navy tabular">20+</p>
-        <p class="mt-1 text-sm text-graytext">
-          years structuring mortgages for buyers other lenders turned away
-        </p>
-      </div>
+    <div class="mt-10 inline-flex items-baseline gap-3 rounded-card border border-silver-light bg-white px-6 py-4 shadow-card">
+      <p class="font-heading text-3xl font-extrabold text-navy tabular">20+</p>
+      <p class="text-sm text-graytext">years structuring mortgages for buyers other lenders turned away</p>
     </div>
   </div>
 </Section>

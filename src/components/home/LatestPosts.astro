@@ -1,0 +1,53 @@
+---
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import BlogCard from '../ui/BlogCard.astro';
+import Button from '../Button.astro';
+import { getPublishedPosts } from '../../utils/posts';
+import { readTime } from '../../utils/format';
+
+// Same publish rule as the blog: newest published post featured, then the next two.
+const [featured, ...rest] = await getPublishedPosts();
+const next = rest.slice(0, 2);
+---
+
+{
+  featured && (
+    <Section bg="white" id="latest-posts">
+      <SectionHeading
+        eyebrow="Latest from the Blog"
+        title="Plain-English Answers to Real Mortgage Questions"
+        align="center"
+        class="mb-10"
+      />
+      <BlogCard
+        title={featured.data.title}
+        description={featured.data.description}
+        image={featured.data.image}
+        slug={featured.slug}
+        category={featured.data.category}
+        date={featured.data.pubDate}
+        readTime={readTime(featured.body)}
+        featured
+      />
+      {next.length > 0 && (
+        <div class="mt-8 grid gap-8 md:grid-cols-2">
+          {next.map((post) => (
+            <BlogCard
+              title={post.data.title}
+              description={post.data.description}
+              image={post.data.image}
+              slug={post.slug}
+              category={post.data.category}
+              date={post.data.pubDate}
+              readTime={readTime(post.body)}
+            />
+          ))}
+        </div>
+      )}
+      <div class="mt-10 text-center">
+        <Button href="/blog/" variant="secondary" icon="arrow-right">Read All Articles</Button>
+      </div>
+    </Section>
+  )
+}

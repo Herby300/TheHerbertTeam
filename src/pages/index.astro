@@ -1,30 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/home/Hero.astro';
+import LatestPosts from '../components/home/LatestPosts.astro';
+import CommunityTeaser from '../components/home/CommunityTeaser.astro';
+import MoveUpPaths from '../components/home/MoveUpPaths.astro';
+import DivorcePaths from '../components/home/DivorcePaths.astro';
+import VaFirstTime from '../components/home/VaFirstTime.astro';
 import ProblemSolution from '../components/home/ProblemSolution.astro';
-import Benefits from '../components/home/Benefits.astro';
 import Testimonials from '../components/home/Testimonials.astro';
-import Services from '../components/home/Services.astro';
-import TwoFutures from '../components/home/TwoFutures.astro';
-import FaqCta from '../components/home/FaqCta.astro';
-import PlaybookCta from '../components/sections/PlaybookCta.astro';
-import { homepageFaqs } from '../data/faqs';
-import { faqSchema } from '../utils/seo';
+import HomeContact from '../components/home/HomeContact.astro';
 
-const schema = faqSchema(homepageFaqs.map((faq) => ({ q: faq.q, a: faq.a })));
+// Agreed order (plan v2 section 3.3). Benefits, Services, TwoFutures and FaqCta stay in
+// the repo but are off the homepage; with no visible FAQ here, there is no FAQPage schema.
 ---
 
 <Layout
   title="Mortgage Lender in Cedar Park, TX"
   description="Jason Herbert is a Cedar Park mortgage advisor with Planet Home Lending, licensed in California and Texas. Explore loan options and book a strategy call."
-  schema={schema}
 >
   <Hero />
+  <LatestPosts />
+  <CommunityTeaser />
+  <MoveUpPaths />
+  <DivorcePaths />
+  <VaFirstTime />
   <ProblemSolution />
-  <Benefits />
-  <PlaybookCta bg="soft" />
   <Testimonials />
-  <Services />
-  <TwoFutures />
-  <FaqCta />
+  <HomeContact />
 </Layout>

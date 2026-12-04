@@ -1,0 +1,54 @@
+---
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+import { getCollection } from 'astro:content';
+import { counties } from '../../data/counties';
+
+const guides = await getCollection('communities');
+const citiesFor = (slug: string) =>
+  guides
+    .filter((guide) => guide.data.counties.includes(slug))
+    .map((guide) => guide.data.name)
+    .sort();
+---
+
+<Section bg="offwhite" id="communities">
+  <SectionHeading
+    eyebrow="Local Community Guides"
+    title="Get to Know the Areas I Serve"
+    subtitle="Official links for parks, libraries, school districts and city calendars, plus the financing options that fit a move."
+    align="center"
+    class="mb-10"
+  />
+  <ul class="grid gap-6 md:grid-cols-3">
+    {
+      counties.map((county) => (
+        <li>
+          <a
+            href={`/communities/${county.slug}/`}
+            class="group flex h-full flex-col rounded-card border border-silver-light bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover md:p-7"
+          >
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brandblue-soft text-brandblue">
+              <Icon name="map-pin" size={22} />
+            </span>
+            <h3 class="mt-4 font-heading text-lg font-bold text-navy group-hover:text-brandblue-text">
+              {county.name}, {county.state}
+            </h3>
+            <p class="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-graytext">{citiesFor(county.slug).join(' · ')}</p>
+            <span class="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-brandblue-text" aria-hidden="true">
+              Explore the guide
+              <Icon name="arrow-right" size={16} />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-8 text-center">
+    <a href="/communities/" class="inline-flex min-h-[44px] items-center gap-1.5 font-heading font-semibold text-brandblue-text hover:text-brandblue-text-hover">
+      See all community guides
+      <Icon name="arrow-right" size={16} />
+    </a>
+  </p>
+</Section>

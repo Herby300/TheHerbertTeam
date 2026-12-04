@@ -1,0 +1,24 @@
+---
+import Section from '../Section.astro';
+import Button from '../Button.astro';
+import { site } from '../../data/site';
+---
+
+<Section bg="navy" id="contact" padding="sm">
+  <div class="mx-auto max-w-3xl text-center">
+    <h2 class="text-h2 text-white">Let&rsquo;s Talk About Your Next Move</h2>
+    <p class="mt-4 text-body-lg text-silver-light">
+      Call or text {site.phone}, email {site.email}, or book a free 20-minute strategy call.
+    </p>
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+      <Button href="/schedule/" variant="primary" size="lg" icon="arrow-right" track="schedule_click" trackParams={{ cta_location: 'home_contact' }}>
+        Book a Free Strategy Call
+      </Button>
+      <Button href={site.phoneHref} variant="outline-white" size="lg" icon="phone" iconPosition="left">Call</Button>
+      <Button href={site.smsHref} variant="outline-white" size="lg" icon="message-circle" iconPosition="left" track="phone_click" trackParams={{ cta_location: 'home_contact', contact_method: 'sms' }}>
+        Text
+      </Button>
+      <Button href="/contact/" variant="outline-white" size="lg">Send a Message</Button>
+    </div>
+  </div>
+</Section>
