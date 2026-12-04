@@ -32,19 +32,19 @@ function isActive(href: string): boolean {
   <div id="header-bar" class="bg-white/95 backdrop-blur transition-shadow duration-200">
     <Container class="flex items-center justify-between gap-4 py-3">
       <a href="/" class="flex shrink-0 items-center gap-3" aria-label={`${site.name} — home`}>
-        <img src="/images/logo.svg" alt={`${site.name} logo`} width="206" height="48" class="h-10 w-auto sm:h-11" />
+        <img src="/images/logo.svg" alt={`${site.name} logo`} width="206" height="48" class="h-10 w-auto sm:h-11 lg:h-10 2xl:h-11" />
       </a>
 
       <nav class="hidden lg:block" aria-label="Primary">
-        <ul class="flex items-center gap-1">
+        <ul class="flex items-center gap-0.5">
           {
-            mainNav.map((item) =>
+            mainNav.map((item, index) =>
               item.children ? (
                 <li class="group relative">
                   <button
                     type="button"
                     class:list={[
-                      'flex min-h-[44px] items-center gap-1 rounded-lg px-3 py-2 font-heading text-[0.9375rem] font-semibold transition-colors hover:text-brandblue-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brandblue',
+                      'flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 font-heading text-sm font-semibold 2xl:px-2.5 2xl:text-[0.9375rem] transition-colors hover:text-brandblue-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brandblue',
                       isActive(item.href) ? 'text-brandblue-text' : 'text-navy',
                     ]}
                     aria-expanded="false"
@@ -55,23 +55,37 @@ function isActive(href: string): boolean {
                     <Icon name="chevron-down" size={16} class="transition-transform duration-200 group-hover:rotate-180" />
                   </button>
                   <div
-                    class="invisible absolute left-0 top-full z-50 w-[22rem] translate-y-1 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
+                    class:list={[
+                      'invisible absolute top-full z-50 w-[22rem] translate-y-1 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100',
+                      // The last menus open leftward so their panels stay on screen.
+                      index >= mainNav.length - 2 ? 'right-0' : 'left-0',
+                    ]}
                     data-dropdown-panel
                   >
                     <ul class="overflow-hidden rounded-card border border-silver-light bg-white p-2 shadow-card-hover">
-                      <li>
-                        <a
-                          href={item.href}
-                          class="flex items-center justify-between rounded-lg px-3 py-2 font-heading text-sm font-semibold text-navy hover:bg-brandblue-soft"
-                        >
-                          All {item.label}
-                          <Icon name="arrow-right" size={16} class="text-brandblue" />
-                        </a>
-                      </li>
+                      {item.overviewLabel && (
+                        <li>
+                          <a
+                            href={item.href}
+                            class="flex items-center justify-between rounded-lg px-3 py-2 font-heading text-sm font-semibold text-navy hover:bg-brandblue-soft"
+                          >
+                            {item.overviewLabel}
+                            <Icon name="arrow-right" size={16} class="text-brandblue" />
+                          </a>
+                        </li>
+                      )}
                       {item.children.map((child) => (
                         <li>
                           <a
                             href={child.href}
+                            {...(child.href.startsWith('http')
+                              ? {
+                                  target: '_blank',
+                                  rel: 'noopener noreferrer',
+                                  'data-track': 'begin_application',
+                                  'data-track-params': '{"cta_location":"header_menu"}',
+                                }
+                              : {})}
                             class:list={[
                               'block rounded-lg px-3 py-2 transition-colors hover:bg-offwhite',
                               isActive(child.href) ? 'bg-brandblue-soft' : '',
@@ -94,7 +108,7 @@ function isActive(href: string): boolean {
                   <a
                     href={item.href}
                     class:list={[
-                      'flex min-h-[44px] items-center rounded-lg px-3 py-2 font-heading text-[0.9375rem] font-semibold transition-colors hover:text-brandblue-text',
+                      'flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-2 py-2 font-heading text-sm font-semibold 2xl:px-2.5 2xl:text-[0.9375rem] transition-colors hover:text-brandblue-text',
                       isActive(item.href) ? 'text-brandblue-text' : 'text-navy',
                     ]}
                     aria-current={isActive(item.href) ? 'page' : undefined}
@@ -108,24 +122,35 @@ function isActive(href: string): boolean {
         </ul>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex shrink-0 items-center gap-2 sm:gap-3 xl:gap-2 2xl:gap-3">
         <a
           href={site.phoneHref}
-          class="hidden min-h-[44px] items-center gap-2 rounded-lg px-3 font-heading text-sm font-semibold text-navy transition-colors hover:text-brandblue-text xl:flex"
+          class="hidden min-h-[44px] items-center gap-1.5 rounded-lg px-1 font-heading text-sm font-semibold text-navy transition-colors hover:text-brandblue-text xl:flex"
+          data-track="phone_click"
+          data-track-params='{"cta_location":"header"}'
         >
           <Icon name="phone" size={17} class="text-brandblue" />
-          <span class="tabular">{site.phone}</span>
+          <span class="tabular whitespace-nowrap">{site.phone}</span>
+        </a>
+        <a
+          href="/schedule/"
+          class="hidden min-h-[44px] items-center whitespace-nowrap rounded-lg bg-brandblue-cta px-4 py-2.5 font-heading text-sm font-semibold text-white shadow-cta transition-all duration-200 hover:-translate-y-0.5 hover:bg-brandblue-cta-hover sm:inline-flex"
+          data-track="schedule_click"
+          data-track-params='{"cta_location":"header"}'
+        >
+          Schedule a Call
         </a>
         <a
           href={site.applyUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden min-h-[44px] items-center rounded-lg bg-brandblue-cta px-5 py-2.5 font-heading text-sm font-semibold text-white shadow-cta transition-all duration-200 hover:-translate-y-0.5 hover:bg-brandblue-cta-hover sm:inline-flex"
+          class="hidden min-h-[44px] items-center whitespace-nowrap rounded-lg border-2 border-navy px-4 py-2 font-heading text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white sm:inline-flex lg:hidden xl:inline-flex"
           data-track="begin_application"
           data-track-params='{"cta_location":"header"}'
         >
-          Apply Now
+          Apply
         </a>
+        <!-- 1024–1279px: Apply moves into the About menu (and stays in the footer) so the header fits. -->
         <button
           type="button"
           id="mobile-nav-toggle"

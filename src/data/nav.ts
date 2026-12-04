@@ -10,6 +10,8 @@ export type NavItem = {
   label: string;
   href: string;
   children?: NavChild[];
+  /** Optional first dropdown link to the hub page, e.g. "All loan programs". */
+  overviewLabel?: string;
 };
 
 export const loanProgramLinks: NavChild[] = [
@@ -23,10 +25,62 @@ export const loanProgramLinks: NavChild[] = [
   { label: 'Refinance', href: '/loan-programs/refinance/', description: 'Rate-and-term, cash-out, no lender fee' },
 ];
 
+export const moveUpLinks: NavChild[] = [
+  { label: 'Buy Now. Sell Later.', href: '/solutions/buy-before-you-sell/', description: 'Buy your next home before selling this one' },
+  { label: 'Keep Your Home as a Rental', href: '/solutions/keep-your-home-as-a-rental/', description: 'Move up and keep your current home' },
+  { label: 'Down Payment Assistance', href: '/solutions/down-payment-assistance/', description: 'Shrink the cash you need to close' },
+];
+
+export const divorceLinks: NavChild[] = [
+  { label: 'For Homeowners', href: '/divorce-mortgage-planning/', description: 'Keep the home, buy out a spouse, or buy again' },
+  { label: 'For Attorneys & Mediators', href: '/divorce-mortgage-planning/attorneys/', description: 'Mortgage feasibility reviews for your clients' },
+  { label: 'Free Divorce & Mortgage Guide', href: '/divorce-mortgage-planning/#guide', description: 'Download the plain-English guide' },
+  { label: 'Divorce Articles', href: '/blog/?category=Divorce', description: 'Mortgage questions that come up in divorce' },
+];
+
+export const buyLinks: NavChild[] = [
+  { label: 'First-Time Homebuyers', href: '/solutions/first-time-homebuyers/', description: 'From preapproval to keys, guided' },
+  { label: "First-Time Home Buyer's Playbook", href: '/first-time-home-buyer-playbook/', description: 'The free step-by-step playbook' },
+  { label: 'VA Loans', href: '/loan-programs/va-loans/', description: 'Zero down, no monthly mortgage insurance' },
+];
+
+export const communityLinks: NavChild[] = [
+  { label: 'Community Guides', href: '/communities/', description: 'All counties and cities' },
+  { label: 'Travis County', href: '/communities/travis-county-tx/', description: 'Austin' },
+  { label: 'Williamson County', href: '/communities/williamson-county-tx/', description: 'Cedar Park, Georgetown, Austin' },
+  { label: 'San Diego County', href: '/communities/san-diego-county-ca/', description: 'San Diego, San Marcos, Carlsbad' },
+];
+
+export const aboutLinks: NavChild[] = [
+  { label: 'About Jason', href: '/about/', description: '20+ years helping buyers and homeowners' },
+  { label: 'Reviews', href: '/reviews/', description: 'What clients say on Google' },
+  { label: 'Partners', href: '/partners/', description: 'For realtors, advisors, attorneys, builders' },
+  { label: 'FAQ', href: '/faq/', description: 'Every question I get asked, answered' },
+  { label: 'Mortgage Calculator', href: '/resources/calculator/', description: 'Run your real monthly numbers' },
+  { label: 'Contact', href: '/contact/', description: 'Call, text or send a message' },
+  { label: 'Apply Online', href: site.applyUrl, description: 'Start your secure application' },
+];
+
+/**
+ * Desktop and mobile menu. Blog always stays a top-level link.
+ * If the desktop header ever overflows at 1024px, simplify in this order:
+ * shorten labels, merge Buy into "Buy & Move Up", hide the phone below xl,
+ * then move Apply into About and the footer.
+ */
+export const mainNav: NavItem[] = [
+  { label: 'Move Up', href: '/solutions/', children: moveUpLinks, overviewLabel: 'All solutions' },
+  { label: 'Divorce', href: '/divorce-mortgage-planning/', children: divorceLinks },
+  { label: 'Buy', href: '/solutions/first-time-homebuyers/', children: buyLinks },
+  { label: 'Loans', href: '/loan-programs/', children: loanProgramLinks, overviewLabel: 'All loan programs' },
+  { label: 'Communities', href: '/communities/', children: communityLinks },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'About', href: '/about/', children: aboutLinks },
+];
+
+/** Kept for pages and the footer that still link the original hubs. */
 export const solutionLinks: NavChild[] = [
   { label: 'Divorce Mortgage Planning', href: '/divorce-mortgage-planning/', description: 'Keep the home, buy out a spouse, or buy again' },
-  { label: 'Buy Now. Sell Later.', href: '/solutions/buy-before-you-sell/', description: 'Make a non-contingent offer' },
-  { label: 'Down Payment Assistance', href: '/solutions/down-payment-assistance/', description: 'Shrink the cash you need to close' },
+  ...moveUpLinks,
   { label: 'First-Time Homebuyers', href: '/solutions/first-time-homebuyers/', description: 'From preapproval to keys, guided' },
 ];
 
@@ -37,16 +91,6 @@ export const resourceLinks: NavChild[] = [
   { label: 'Blog', href: '/blog/', description: 'Plain-English mortgage education' },
   { label: 'FAQ', href: '/faq/', description: 'Every question I get asked, answered' },
   { label: 'Partners', href: '/partners/', description: 'For realtors, advisors, attorneys, builders' },
-];
-
-export const mainNav: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Loan Programs', href: '/loan-programs/', children: loanProgramLinks },
-  { label: 'Solutions', href: '/solutions/', children: solutionLinks },
-  { label: 'Resources', href: '/resources/', children: resourceLinks },
-  { label: 'About', href: '/about/' },
-  { label: 'Reviews', href: '/reviews/' },
-  { label: 'Contact', href: '/contact/' },
 ];
 
 export const footerLegalLinks: NavChild[] = [

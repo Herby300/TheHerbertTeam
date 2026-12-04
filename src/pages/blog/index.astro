@@ -169,4 +169,11 @@ const categories = [
       empty?.classList.toggle('hidden', visible > 0);
     });
   });
+
+  // /blog/?category=Divorce opens with that topic selected (used by the Divorce menu).
+  const requested = new URLSearchParams(window.location.search).get('category');
+  if (requested) {
+    const match = Array.from(filters).find((button) => button.dataset.categoryFilter === requested);
+    match?.click();
+  }
 </script>
