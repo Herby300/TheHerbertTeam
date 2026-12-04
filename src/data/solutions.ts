@@ -43,7 +43,7 @@ export const solutions: Solution[] = [
       { label: 'Texas', value: 'Eligible metropolitan areas; approval required' },
       { label: 'California', value: 'Guarantee option only; eligible areas and approval required' },
       { label: 'Credit and equity', value: 'Individual review; no minimum published on the corporate page' },
-      { label: 'Program expiration', value: 'December 31, 2026, unless changed or terminated earlier' },
+      { label: 'Program terms', value: 'Terms may change or end without notice' },
     ],
     myths: [
       { myth: 'A backup buyer means I receive full market value.', truth: 'Read the backup purchase price carefully. It can materially change your proceeds compared with a sale to a buyer on the open market.' },

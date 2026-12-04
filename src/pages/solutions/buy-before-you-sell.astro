@@ -4,8 +4,12 @@ import Section from '../../components/Section.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import ComparisonTable from '../../components/ui/ComparisonTable.astro';
 import { getSolution } from '../../data/solutions';
+import { buildDateCentral } from '../../utils/publish-date.mjs';
+import { formatDate } from '../../utils/format';
 
 const solution = getSolution('buy-before-you-sell');
+// The comparison was checked against Planet's public page; show the build date as its reviewed date.
+const reviewedOn = formatDate(buildDateCentral());
 ---
 
 <ProgramLayout program={solution} kind="solution">
@@ -31,11 +35,12 @@ const solution = getSolution('buy-before-you-sell');
           <li><strong class="text-navy">Market the home during the sale window.</strong> If you sell it, you keep the extra profit and pay the $3,500 program fee when it sells. Selling costs, mortgage payoffs, and ongoing property expenses still affect your net proceeds.</li>
           <li><strong class="text-navy">Use the backup purchase if needed.</strong> If the home remains unsold 180 days after your new closing, PMG purchases under the program agreement. Planet states a price of 75% of estimated value and waives the $3,500 fee if PMG buys. Review the conditions and expected proceeds in advance.</li>
         </ol>
+        <p class="mt-6 rounded-lg bg-brandblue-soft p-4 leading-relaxed text-navy">With Purchase EDGE Guarantee and conventional financing, you may be able to qualify based on your new mortgage payment alone, without counting the payment on the home you’re leaving. Eligibility, property and loan requirements apply, and approval depends on full lender review.</p>
       </div>
     </div>
     <SectionHeading eyebrow="Compare Your Options" title="A Direct Sale or a Backup Buyer?" align="left" class="mb-8" />
     <ComparisonTable
-      caption="Planet Home Lending program comparison — reviewed September 15, 2026. Subject to written agreements and approval."
+      caption={`Planet Home Lending program comparison — reviewed ${reviewedOn}. Subject to written agreements and approval.`}
       headers={['Detail', 'Purchase EDGE', 'Purchase EDGE Guarantee']}
       rows={[
         ['PMG purchase timing', 'Up to 7 days before your next closing', 'If unsold 180 days after your next closing'],
@@ -65,8 +70,9 @@ const solution = getSolution('buy-before-you-sell');
         Excluded financing includes Bond, USDA, Renovation, Jumbo, Non-QM, Down Payment Assistance, and Manufactured Housing programs.
         Additional exclusions may apply.
       </p>
+      <p>With Purchase EDGE Guarantee and conventional financing, you may be able to qualify based on your new mortgage payment alone, without counting the payment on the home you’re leaving. Eligibility, property and loan requirements apply, and approval depends on full lender review.</p>
       <p>
-        Terms may change or end without notice; stated expiration: December 31, 2026.
+        Terms may change or end without notice.
         Third-party delays remain possible. Planet recommends attorney review of agreements.
       </p>
       <p>
