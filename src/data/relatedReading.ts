@@ -16,5 +16,6 @@ export const relatedReading: Record<string, string[]> = {
   // Solutions
   'first-time-homebuyers': ['first-time-buyer-mistakes', 'how-much-money-do-i-really-need-to-buy-a-house', 'preapproved-mortgage-mistakes-before-closing'],
   'down-payment-assistance': ['can-i-use-gift-money-for-down-payment', 'how-much-money-left-after-buying-house', 'seller-credits-vs-price-reduction'],
+  'keep-your-home-as-a-rental': ['what-are-mortgage-reserves', 'how-much-money-left-after-buying-house', 'buy-before-you-sell'],
   'buy-before-you-sell': ['buy-before-you-sell', 'what-happens-if-home-appraisal-comes-in-low', 'how-much-house-should-i-buy'],
 };

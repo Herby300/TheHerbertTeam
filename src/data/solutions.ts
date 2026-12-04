@@ -61,6 +61,107 @@ export const solutions: Solution[] = [
   },
 
   {
+    slug: 'keep-your-home-as-a-rental',
+    name: 'Keep Your Home as a Rental',
+    href: '/solutions/keep-your-home-as-a-rental/',
+    icon: 'key-round',
+    tagline: 'Move up and keep your current home, along with its existing mortgage.',
+    blurb:
+      'Instead of selling, some homeowners keep their current home as a rental when they buy the next one. It can work well, but only if you can carry both homes and you understand how lenders treat rental income.',
+    // Placeholder image until a dedicated photo is made.
+    image: '/images/programs/investor-dscr.webp',
+    heroImage: '/images/programs/investor-dscr.webp',
+    seoTitle: 'Keep Your Home as a Rental When You Move Up',
+    seoDescription:
+      'Thinking of keeping your current home as a rental when you buy the next one? Learn how lenders view eligible projected rent, equity options and the risks.',
+    heroHeading: 'Move Up and Keep the Home You Have.',
+    intro:
+      'Selling isn’t the only way to move up. If your current home has a mortgage you’d like to keep, or you want to own it for the long term, renting it out after you move may be an option. The key questions are whether you can comfortably carry both homes, where the next down payment comes from, and how a lender will look at the rent.',
+    forWho: [
+      'Homeowners who want to keep their current mortgage and its terms when they buy their next home',
+      'Buyers who see their current home as a long-term investment',
+      'Households with the income and reserves to carry two homes, including stretches without a tenant',
+      'Homeowners in California or Texas who may use home equity toward the next down payment',
+    ],
+    benefits: [
+      {
+        title: 'Keep the existing mortgage',
+        text: 'Your current loan, with its existing rate and terms, stays in place when you keep the home instead of selling it.',
+      },
+      {
+        title: 'Rent can help offset the costs',
+        text: 'Rent may help cover the mortgage, taxes, insurance and upkeep on the home you keep. How much it covers depends on the rent you actually collect and your expenses.',
+      },
+      {
+        title: 'Build long-term ownership',
+        text: 'Keeping the home lets you hold onto it for the long run instead of selling now, if that fits your goals.',
+      },
+      {
+        title: 'Equity can help with the next purchase',
+        text: 'In California and Texas, a home equity line of credit (HELOC) or home equity loan on your current home may help fund the next down payment, subject to approval.',
+      },
+    ],
+    steps: [
+      {
+        title: 'Start with your goals',
+        text: 'Decide what you want from the home you’re leaving: long-term ownership, rental income, flexibility to sell later, or keeping a mortgage you like. The right plan follows from the goal.',
+      },
+      {
+        title: 'Test whether you can carry both homes',
+        text: 'We look at both mortgage payments, taxes, insurance and expected costs together, and how a portion of eligible projected rent may be considered for qualifying, subject to documentation and lender review.',
+      },
+      {
+        title: 'Decide whether you need the equity',
+        text: 'If the next down payment depends on equity in your current home, we compare a HELOC and a home equity loan. In Texas, home equity loans and lines of credit follow state-specific rules.',
+      },
+      {
+        title: 'Plan for the risks before you commit',
+        text: 'Vacancy, repairs, operating costs and the added debt all matter. Build a cushion and confirm the qualification conditions before you make an offer on the next home.',
+      },
+    ],
+    glance: [
+      { label: 'Strategy', value: 'Keep your current home as a rental and buy the next one' },
+      { label: 'Rental income', value: 'A portion of eligible projected rent may be considered, subject to documentation' },
+      { label: 'Equity options', value: 'HELOC or home equity loan in California and Texas, subject to approval' },
+      { label: 'Texas note', value: 'Texas home equity loans and lines follow state-specific rules' },
+      { label: 'Main risks', value: 'Vacancy, repairs, operating costs and added debt' },
+    ],
+    myths: [
+      {
+        myth: 'The full rent counts toward qualifying.',
+        truth: 'Lenders generally consider only a portion of eligible rent, and it has to be documented. The exact treatment depends on the loan program and lender review.',
+      },
+      {
+        myth: 'Keeping the house is always better than selling.',
+        truth: 'Not always. If carrying two homes would strain your budget, or the next purchase depends on the sale proceeds, selling or Buy Now, Sell Later may be a better fit.',
+      },
+      {
+        myth: 'A tenant will always cover the mortgage.',
+        truth: 'Rent can help, but vacancies, repairs and operating costs are real. Plan for months when the rent doesn’t cover everything.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can rent from my current home help me qualify for the next one?',
+        a: 'It may. A portion of eligible projected rent can sometimes be considered, depending on the loan program and documentation such as a lease or a rent estimate from the appraisal. It is subject to lender review, so we confirm how it applies to your file before you make an offer.',
+      },
+      {
+        q: 'Can I use equity in my current home for the next down payment?',
+        a: 'In California and Texas, a home equity line of credit or home equity loan on your current home may help fund the next down payment, subject to approval. In Texas, home equity loans and lines of credit follow state-specific rules. Timing matters, so we plan it before you list or move.',
+      },
+      {
+        q: 'What are the biggest risks of keeping my home as a rental?',
+        a: 'Vacancy, repairs, ongoing operating costs and the added debt of two homes. A cushion for those costs and a clear plan for both mortgages help you decide whether the strategy fits.',
+      },
+      {
+        q: 'Should I keep my home as a rental or use Buy Now, Sell Later?',
+        a: 'It depends on whether you want to keep the home long term and whether you can carry both homes. If you plan to sell, Buy Now, Sell Later may be the better fit. We can compare both before you decide.',
+      },
+    ],
+    related: ['buy-before-you-sell', 'investor-dscr', 'conventional'],
+  },
+
+  {
     slug: 'down-payment-assistance',
     name: 'Down Payment Assistance',
     href: '/solutions/down-payment-assistance/',
