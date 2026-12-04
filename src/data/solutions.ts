@@ -71,7 +71,7 @@ export const solutions: Solution[] = [
     // Placeholder image until a dedicated photo is made.
     image: '/images/programs/investor-dscr.webp',
     heroImage: '/images/programs/investor-dscr.webp',
-    seoTitle: 'Keep Your Home as a Rental When You Move Up',
+    seoTitle: 'Keep Your Home as a Rental',
     seoDescription:
       'Thinking of keeping your current home as a rental when you buy the next one? Learn how lenders view eligible projected rent, equity options and the risks.',
     heroHeading: 'Move Up and Keep the Home You Have.',

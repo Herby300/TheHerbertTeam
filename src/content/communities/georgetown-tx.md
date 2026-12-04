@@ -3,7 +3,7 @@ name: Georgetown
 state: TX
 counties: ['williamson-county-tx']
 summary: Home of Williamson County's historic courthouse, north of Austin, served primarily by Georgetown ISD.
-seoTitle: 'Georgetown, TX Community Guide for Homebuyers'
+seoTitle: 'Georgetown, TX Community Guide'
 description: 'An official-source guide to Georgetown, Texas for homebuyers: the historic courthouse, county parks, Georgetown ISD attendance zones and financing options.'
 reviewedDate: 2026-12-04
 housing: 'Georgetown offers established neighborhoods near the historic center as well as newer communities farther out, with a range of single-family homes and some townhomes. Comparing a few areas helps you weigh home age, lot size and commute.'

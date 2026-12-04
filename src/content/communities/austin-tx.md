@@ -3,7 +3,7 @@ name: Austin
 state: TX
 counties: ['travis-county-tx', 'williamson-county-tx']
 summary: A large city with an extensive parks system, the Austin Public Library and a range of neighborhoods.
-seoTitle: 'Austin, TX Community Guide for Homebuyers'
+seoTitle: 'Austin, TX Community Guide'
 description: 'An official-source guide to Austin, Texas for homebuyers: parks, library, school district lookups, city calendars and financing options for moving up or buying.'
 reviewedDate: 2026-12-04
 housing: 'Austin offers a wide range of housing, from older homes in established neighborhoods close to the center of the city to newer construction farther out, plus condominiums and townhomes. What fits depends on your budget, commute and the type of home you want.'

@@ -3,7 +3,7 @@ name: Cedar Park
 state: TX
 counties: ['williamson-county-tx', 'travis-county-tx']
 summary: A city on Austin's northern border, incorporated in 1973, with dozens of city parks, miles of trails and the H-E-B Center.
-seoTitle: 'Cedar Park, TX Community Guide for Homebuyers'
+seoTitle: 'Cedar Park, TX Community Guide'
 description: 'An official-source guide to Cedar Park, Texas for homebuyers: parks and trails, library, Leander ISD lookups, city events and financing options.'
 reviewedDate: 2026-12-04
 housing: 'Cedar Park is mostly single-family neighborhoods built over several decades, along with townhomes and some newer communities. Homes vary in age, size and lot type, so it pays to compare a few areas before narrowing your search.'
