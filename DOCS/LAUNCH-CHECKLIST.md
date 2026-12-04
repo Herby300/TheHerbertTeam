@@ -6,164 +6,135 @@ Living operational checklist. Update this document before every production relea
 | --- | --- |
 | **Domain** | https://www.theherbertteam.com |
 | **Repo** | https://github.com/Herby300/TheHerbertTeam |
-| **Branch for release** | merge to `main`, then deploy |
-| **Build** | `npm run build` → publish `dist/` |
-| **Last updated** | August 1, 2026 |
+| **Host** | Vercel (project `the-herbert-team`). Pushing to `main` deploys production; every branch and pull request gets a preview. |
+| **Build** | `npm run build` → `dist/` (Astro 4, static) |
+| **Last updated** | December 4, 2026 |
 
 **How to use**
 
-1. Walk the list top to bottom before each production push.
-2. Check an item only when it has been verified for *this* release.
-3. Leave anything unproven unchecked — “wired in code” is not the same as “verified live.”
-4. After launch, leave completed launch items checked and keep post-launch items open until done.
-5. For the next release, re-verify anything that could have regressed (forms, calendar, apply URL, reviews widget, analytics).
+1. Walk the list top to bottom before each production release.
+2. Check an item only when it has been verified for *this* release. Every box starts unchecked.
+3. Leave anything unproven unchecked: "wired in code" is not the same as "verified live."
+4. Before merging, record the current production deployment as the rollback point (Vercel → Deployments). Roll back with Vercel Instant Rollback or by reverting the merge commit.
 
-Related docs: `DOCS/01-LAUNCH-PUNCHLIST.md` (mission), `SITE-OVERVIEW.md` (shareable status), `README.md` (technical).
+Related docs: `DOCS/BLOG-AUTOMATION.md` (blog publishing), `SITE-OVERVIEW.md`, `README.md`.
+
+---
+
+## Current setup (source of truth: `src/data/site.ts`)
+
+- **Mortgage application:** Planet Home Lending application portal (`site.applyUrl`), opens in a new tab.
+- **Booking calendar:** Pivot Point booking widget on `/schedule/` (`site.calendlyUrl`).
+- **Forms:** Pivot Point (GoHighLevel) embedded forms (`formIds`, `formBase`); divorce guide uses its own gated form and modal.
+- **Google reviews:** Elfsight widget (`site.elfsightReviewsAppId`), loaded after first interaction by `DeferredThirdParty.astro`.
+- **Analytics:** GA4 `G-BG0E3R8MG8` and Meta Pixel `497875464066153`, loaded after first interaction or 3.5 seconds.
+- **Legal links:** `/privacy-policy/`, `/terms/` and `/licensing/` redirect to Planet Home Lending's pages (`vercel.json`).
+- **URLs:** trailing slash everywhere (`/about/`); slashless URLs 308-redirect once.
+- **Blog publishing:** see `DOCS/BLOG-AUTOMATION.md`. Production builds hide posts dated after today (America/Chicago); preview builds show them with a "Scheduled" banner and are `noindex`.
 
 ---
 
 ## Website functionality
 
-### Verified (do not regress)
-
-- [x] **Calendar / booking** — schedule page uses Pivot Point booking widget (`site.calendlyUrl`)
-- [x] **Mortgage application** — apply CTAs use Primis HomeHub (`site.applyUrl`)
-- [x] **Google Reviews** — Common Ninja restored; widget ID `fb5ecfcb-806d-4364-988d-97e1cbb83543`; SDK in `Layout.astro`
-- [x] **Apply page top CTA** — Launch Issue #3: “Start Your Mortgage Application” above the fold on `/apply`, tracked as `begin_application` / `apply_page_top`
-- [x] **Website Issues resolved** — EmbedSocial reverted; Common Ninja provider restored; Apply conversion strip shipped; Primis compliance sign-off recorded; imagery and branding complete
-
-### Still verify before each release
-
-- [ ] Homepage loads; hero, CTAs, and major sections render
-- [ ] Primary nav and mobile menu open, close, and route correctly
-- [ ] Loan Programs hub + all 8 program pages load
-- [ ] Solutions hub + all 4 solution pages load
-- [ ] Resources, calculator, FAQ, blog index, and blog posts load
-- [ ] About, Contact, Reviews, Partners, Apply, Schedule load
-- [ ] Legal pages load: Licensing, Privacy Policy, Terms
+- [ ] Homepage loads in the agreed order: opening message, Latest from the Blog (newest live post plus two), community guides, move-up strategies, divorce paths, VA and first-time buyer resources, About, Google reviews, contact
+- [ ] Header: Move Up · Divorce · Buy · Loans · Communities · Blog · About; no overflow at 1024, 1280 and 1440px; Blog visible at every width
+- [ ] Dropdowns open on hover and by keyboard (Enter/Space, Escape closes)
+- [ ] Mobile menu opens, closes and routes correctly
+- [ ] Mobile contact bar (Call · Text · Schedule) shows below 1024px and doesn't cover footer content, the Elfsight widget or the divorce guide modal at 360 and 390px
+- [ ] Loan Programs hub and all program pages load
+- [ ] Solutions hub and all solution pages load, including Keep Your Home as a Rental
+- [ ] Community directory, three county hubs and six city guides load; each city is linked from every county hub it belongs to
+- [ ] Resources, calculator, FAQ, blog index and blog posts load; BlogCard has one link per card
+- [ ] About, Contact, Reviews, Partners, Apply and Schedule load
+- [ ] `/privacy-policy`, `/terms` and `/licensing` reach Planet Home Lending's pages
 - [ ] 404 page renders for a bad URL
-- [ ] Phone links dial `tel:+17607153434`
+- [ ] Phone links dial `tel:+17607153434`; text links open `sms:+17607153434`
 - [ ] Email links open `mailto:jason@theherbertteam.com`
-- [ ] Footer compliance block present (dual NMLS, Equal Housing, FDIC, not-a-commitment)
-- [ ] Header logo and favicon render
-- [ ] Common Ninja reviews visible on homepage testimonials + `/reviews` (re-check after domain/host changes)
+- [ ] Footer compliance block present (dual NMLS, Equal Housing, not-a-commitment)
+- [ ] Elfsight reviews visible on the homepage and `/reviews/`
 
 ---
 
-## Forms
-
-### Still verify before each release
+## Forms and calendar
 
 - [ ] Contact form submits and lands in Pivot Point
 - [ ] Partner forms submit (realtor, financial advisor, divorce attorney, builder)
-- [ ] Guide download form submits
+- [ ] Divorce guide modal form submits and redirects to its thank-you page
+- [ ] First-Time Home Buyer's Playbook form submits and redirects to its thank-you page
 - [ ] Newsletter form submits
-- [ ] Thank-you / redirect behavior matches Pivot Point config
-- [ ] **Lead-magnet PDFs uploaded in Pivot Point** and attached to the guide automation:
-  - [ ] `herbert-team-homebuyer-guide.pdf`
-  - [ ] `first-time-homebuyer-checklist.pdf`
-  - [ ] `mortgage-process-guide.pdf`
-  - [ ] `moving-checklist.pdf`
-  - [ ] `closing-cost-guide.pdf`
-  - [ ] `home-buying-timeline.pdf`
 - [ ] Booking calendar opens and can complete a test appointment
-- [ ] Apply / HomeHub opens in a new tab from `/apply` top CTA and bottom CTA
+- [ ] Apply opens the Planet application portal in a new tab from the header, `/apply` and page CTAs
+- [ ] Test leads deleted from Pivot Point afterwards
 
 ---
 
-## Mobile testing
+## Mobile
 
-### Still verify before each release
-
-- [ ] Homepage on phone-width viewport
-- [ ] Mobile nav open / close / focus trap / overlay
+- [ ] Homepage at 360 and 390px
 - [ ] Forms usable on phone (fields, submit, keyboard)
-- [ ] Apply page top CTA visible without excessive scroll
 - [ ] Schedule / booking usable on phone
 - [ ] Reviews widget usable on phone
 - [ ] Tap targets ≥ 44px on primary actions
-- [ ] No horizontal overflow on key pages (`/`, `/apply`, `/contact`, `/loan-programs`, `/reviews`)
+- [ ] No horizontal overflow on `/`, `/apply/`, `/contact/`, `/loan-programs/`, `/reviews/`, `/communities/`
+- [ ] A test text and a test call from the mobile bar reach Jason
 
 ---
 
 ## SEO
 
-### Verified in build (re-run before release)
-
-- [x] `npm run build` completes with zero errors
-- [x] `npm run audit:seo` — 0 blockers, 0 warnings (titles, descriptions, canonicals, H1s, alt text, image existence)
-- [x] `npm run check` — 0 errors
-- [x] Sitemap generated (`sitemap-index.xml`)
-- [x] `robots.txt` present; thank-you excluded from sitemap
-- [x] Real `og-default.jpg` share card in place
-- [x] Real favicon + Apple touch icon in place
-
-### Still verify on the live domain
-
-- [ ] Canonical host is `www.theherbertteam.com`
-- [ ] Apex (`theherbertteam.com`) redirects to `www`
-- [ ] HTTPS / SSL valid
-- [ ] Sitemap submitted in Google Search Console
-- [ ] Sample pages indexed (or submitted) after first deploy
-- [ ] Social share preview looks correct (Facebook / LinkedIn debugger)
+- [ ] `npm run build` completes with zero errors
+- [ ] `VERCEL_ENV=production npm run build` then `npm run audit:seo` — 0 blockers (the audit skips `noindex` pages, so audit a production-mode build)
+- [ ] `npm run check` — 0 errors
+- [ ] Sitemap generated (`sitemap-index.xml`) with blog `<lastmod>`; no future-dated posts in a production build
+- [ ] Every internal link ends with a slash; canonical equals the landing URL; no redirect loops
+- [ ] Preview deployments are `noindex`
+- [ ] `FAQPage` schema only on pages with visible FAQs
+- [ ] Canonical host is `www.theherbertteam.com`; apex redirects to `www`
+- [ ] Sitemap resubmitted in Google Search Console after structural changes
 
 ---
 
 ## Analytics
 
-### Wired in code (still confirm live)
-
-- [ ] Meta Pixel fires PageView on a live page (`497875464066153`)
-- [ ] GA4 realtime shows traffic (`G-BG0E3R8MG8`)
-- [ ] Form submit fires lead conversion (console + Meta Pixel Helper + GA4)
-- [ ] Apply CTA fires `begin_application` (top + bottom on `/apply`)
-- [ ] Schedule CTA fires `schedule`
-- [ ] Phone click tracking fires where expected
-- [ ] Privacy Policy still names Common Ninja (not EmbedSocial) and lists Meta / GA4
+- [ ] Meta Pixel fires PageView on a live page
+- [ ] GA4 realtime / DebugView shows traffic
+- [ ] Pivot Point form completion fires `generate_lead` (Meta Lead) for the form that sent it
+- [ ] Divorce guide completion fires `download_guide`
+- [ ] Apply CTAs fire `begin_application`
+- [ ] Schedule CTAs fire GA4 `schedule_click` only (no Meta Schedule on a click)
+- [ ] Phone and text clicks fire `phone_click`
+- [ ] `/thank-you` does not fire a lead on page load
 
 ---
 
 ## Production deployment
 
-### Still complete for go-live / each release
-
-- [ ] Working tree clean; intended commits on the release branch
-- [ ] Merged to `main`
-- [ ] Host connected to GitHub (Vercel / Netlify / Cloudflare Pages)
-- [ ] Build command: `npm run build`
-- [ ] Output directory: `dist`
-- [ ] Deploy succeeds
-- [ ] DNS: `www` points at host; apex redirects to `www`
-- [ ] Smoke test production homepage
-- [ ] Smoke test `/apply`, `/schedule`, `/contact`, `/reviews`
-- [ ] Confirm Common Ninja widget on **production domain** (domain locks are common)
-- [ ] Confirm booking widget on production
-- [ ] Confirm apply URL still opens Primis HomeHub
+- [ ] All work on one branch and one pull request; Vercel preview approved by Jason
+- [ ] Current production deployment recorded as the rollback point
+- [ ] Merged to `main`; Vercel production deploy succeeds
+- [ ] Smoke test production `/`, `/apply/`, `/schedule/`, `/contact/`, `/reviews/`, `/communities/`
+- [ ] Confirm Elfsight and the booking widget on the production domain
+- [ ] After merge, run the "Publish approved posts" workflow by hand in dry-run mode and check the result
 
 ---
 
 ## Post-launch
 
-### After first production deploy
+- [ ] Monitor Meta and GA4 for 24–48 hours of real traffic
+- [ ] Confirm at least one real (or controlled) form lead arrives end to end
+- [ ] Lighthouse on live `/` and a community guide
 
-- [ ] Submit sitemap in Google Search Console
-- [ ] Re-verify state license table on `/licensing` against Primis disclosures
-- [ ] Lighthouse on live `/`, `/loan-programs/self-employed`, `/resources/calculator` (targets 95+)
-- [ ] Monitor Meta / GA4 for 24–48 hours of real traffic
-- [ ] Confirm at least one real (or controlled) form lead arrives end-to-end with the PDF
+### Backlog (not launch blockers)
 
-### Backlog when material exists (not launch blockers)
+- More community guides in the same three counties
+- Tracking completed bookings (needs a Pivot Point confirmation signal)
+- Family photo; dedicated image for Keep Your Home as a Rental (currently uses the investor/DSCR image)
 
-- [ ] Named testimonials with written permission
-- [ ] Jason intro video on `/about`
-- [ ] Client video testimonials on `/reviews` (`videoTestimonials` in `src/data/testimonials.ts`)
-- [ ] Per-post blog images (override `/images/blog/placeholder.webp`)
+### Known intentional decisions (ask before changing)
 
-### Known intentional decisions (do not “fix” without asking)
-
-- [x] Land & Ranch label on programs hero kept — product is offered; no dedicated page by choice
-- [x] Written reviews may remain anonymized by role/city until permissioned names exist
-- [x] `/reviews` video section stays hidden until YouTube IDs are added
+- Written reviews may stay anonymized until permissioned names exist
+- `/reviews/` video section stays hidden until YouTube IDs are added
+- Buy Now, Sell Later copy follows Planet's public Purchase EDGE page; no cost-comparison claims
 
 ---
 
@@ -172,13 +143,14 @@ Related docs: `DOCS/01-LAUNCH-PUNCHLIST.md` (mission), `SITE-OVERVIEW.md` (share
 Run from the project root before deploying:
 
 ```bash
+npm ci
 npm run check
 npm run build
 npm run audit:seo
 npm run check:contrast
 ```
 
-All four should pass. Then walk the unchecked items that apply to this release.
+All should pass (run `audit:seo` against a production-mode build). Then walk the unchecked items that apply to this release.
 
 ---
 
@@ -186,5 +158,5 @@ All four should pass. Then walk the unchecked items that apply to this release.
 
 | Date | Release | Notes | Owner |
 | --- | --- | --- | --- |
-| 2026-08-01 | Pre-launch | Calendar, apply URL, Common Ninja reviews, Apply top CTA, prior website issues verified in codebase / local build | — |
+| 2026-08-01 | Pre-launch | Calendar, apply URL, reviews widget and Apply CTA verified in codebase / local build | — |
 | | | | |
