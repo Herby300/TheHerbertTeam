@@ -1,0 +1,57 @@
+---
+import Icon from './ui/Icon.astro';
+import { site } from '../data/site';
+
+// Sticky Call · Text · Schedule bar for phones and tablets (below lg).
+// Layout.astro adds matching bottom padding so it never covers page content.
+const actions = [
+  {
+    label: 'Call',
+    href: site.phoneHref,
+    icon: 'phone',
+    track: 'phone_click',
+    params: '{"cta_location":"mobile_bar","contact_method":"call"}',
+  },
+  {
+    label: 'Text',
+    href: site.smsHref,
+    icon: 'message-circle',
+    track: 'phone_click',
+    params: '{"cta_location":"mobile_bar","contact_method":"sms"}',
+  },
+  {
+    label: 'Schedule',
+    href: '/schedule/',
+    icon: 'calendar',
+    track: 'schedule_click',
+    params: '{"cta_location":"mobile_bar"}',
+  },
+];
+---
+
+<nav
+  aria-label="Contact Jason"
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-silver-light bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(10,25,45,0.08)] backdrop-blur lg:hidden"
+  data-mobile-contact-bar
+>
+  <ul class="mx-auto grid max-w-lg grid-cols-3">
+    {
+      actions.map((action, index) => (
+        <li>
+          <a
+            href={action.href}
+            class:list={[
+              'flex min-h-[56px] flex-col items-center justify-center gap-0.5 font-heading text-[0.8125rem] font-semibold transition-colors',
+              index === 2 ? 'bg-brandblue-cta text-white hover:bg-brandblue-cta-hover' : 'text-navy hover:bg-offwhite',
+            ]}
+            data-track={action.track}
+            data-track-params={action.params}
+          >
+            <Icon name={action.icon} size={20} class={index === 2 ? 'text-white' : 'text-brandblue'} />
+            {action.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

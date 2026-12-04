@@ -4,6 +4,7 @@ import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DeferredThirdParty from '../components/DeferredThirdParty.astro';
+import MobileContactBar from '../components/MobileContactBar.astro';
 import { financialServiceSchema } from '../utils/seo';
 import { isProductionBuild } from '../utils/publish-date.mjs';
 
@@ -85,11 +86,14 @@ const robotsNoindex = noindex || !isProductionBuild();
 
     <Header />
 
-    <main id="main">
+    <main id="main" class="pb-[calc(56px+env(safe-area-inset-bottom))] lg:pb-0">
       <slot />
     </main>
 
     <Footer />
+    <!-- Keeps the footer's last lines clear of the mobile contact bar. -->
+    <div class="h-[calc(56px+env(safe-area-inset-bottom))] bg-navy lg:hidden" aria-hidden="true"></div>
+    <MobileContactBar />
 
     <script>
       // ---------------------------------------------------------- scroll reveal

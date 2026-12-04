@@ -9,6 +9,8 @@ export const site = {
   emailHref: 'mailto:jason@theherbertteam.com',
   phone: '(760) 715-3434',
   phoneHref: 'tel:+17607153434',
+  /** The main number accepts texts; used by the mobile contact bar. */
+  smsHref: 'sms:+17607153434',
 
   city: 'Cedar Park',
   state: 'TX',
