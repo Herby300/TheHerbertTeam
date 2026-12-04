@@ -73,7 +73,7 @@ const socials = [
 
       <nav aria-labelledby="footer-solutions">
         <h2 id="footer-solutions" class="font-heading text-sm font-semibold uppercase tracking-wider text-white">
-          Solutions
+          <a href="/solutions/" class="hover:text-brandblue">Solutions</a>
         </h2>
         <ul class="mt-4 space-y-2.5">
           {
@@ -86,7 +86,9 @@ const socials = [
             ))
           }
         </ul>
-        <h2 class="mt-8 font-heading text-sm font-semibold uppercase tracking-wider text-white">Resources</h2>
+        <h2 class="mt-8 font-heading text-sm font-semibold uppercase tracking-wider text-white">
+          <a href="/resources/" class="hover:text-brandblue">Resources</a>
+        </h2>
         <ul class="mt-4 space-y-2.5">
           {
             resourceLinks.map((link) => (
@@ -116,7 +118,7 @@ const socials = [
             </a>
           </li>
           <li>
-            <a href="/schedule" class="flex items-center gap-2.5 text-silver-light hover:text-brandblue">
+            <a href="/schedule/" data-track="schedule_click" class="flex items-center gap-2.5 text-silver-light hover:text-brandblue">
               <Icon name="calendar" size={17} class="shrink-0 text-brandblue" />
               Book a free strategy call
             </a>
@@ -124,6 +126,19 @@ const socials = [
           <li class="flex items-center gap-2.5">
             <Icon name="map-pin" size={17} class="shrink-0 text-brandblue" />
             {site.address}
+          </li>
+          <li><a href="/contact/" class="text-silver-light hover:text-brandblue">Contact page</a></li>
+          <li><a href="/reviews/" class="text-silver-light hover:text-brandblue">Google reviews</a></li>
+          <li><a href="/communities/" class="text-silver-light hover:text-brandblue">Community guides</a></li>
+          <li>
+            <a
+              href={site.applyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-silver-light hover:text-brandblue"
+              data-track="begin_application"
+              data-track-params='{"cta_location":"footer"}'
+            >Apply online</a>
           </li>
         </ul>
 

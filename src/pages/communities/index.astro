@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import Section from '../../components/Section.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { counties } from '../../data/counties';
+import { breadcrumbSchema } from '../../utils/seo';
+
+const guides = (await getCollection('communities')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Communities', href: '/communities/' },
+];
+---
+
+<PageLayout
+  title="Community Guides: Austin and San Diego"
+  description="Official-source community guides for Travis and Williamson counties in Texas and San Diego County, California, with school district lookups and financing options."
+  heroEyebrow="Community Guides"
+  heroTitle="Community Guides"
+  heroSubtitle="Official information on parks, libraries, school districts and city calendars in the areas I serve, plus the financing options that fit a move."
+  crumbs={crumbs}
+  schema={breadcrumbSchema(crumbs)}
+>
+  <Section bg="white">
+    <div class="mx-auto max-w-4xl">
+      <p class="text-body-lg leading-relaxed text-graytext">
+        I know both of the regions I serve firsthand. I grew up in the San Diego area and lived there for 38 years, and
+        I&rsquo;ve spent about the last eight years in the Austin area, where Cedar Park is my home base. These guides pull
+        together official information from cities, counties and school districts to help you start your search. They
+        don&rsquo;t replace a visit, and every detail is worth confirming for the specific home you&rsquo;re considering.
+      </p>
+
+      <div class="mt-12 space-y-10">
+        {
+          counties.map((county) => {
+            const cities = guides.filter((guide) => guide.data.counties.includes(county.slug));
+            return (
+              <div class="rounded-card border border-silver-light bg-offwhite p-6 md:p-8">
+                <h2 class="text-h3 font-bold text-navy">
+                  <a href={`/communities/${county.slug}/`} class="hover:text-brandblue-text">
+                    {county.name}, {county.state}
+                  </a>
+                </h2>
+                <p class="mt-2 leading-relaxed text-graytext">{county.summary}</p>
+                <ul class="mt-5 grid gap-3 sm:grid-cols-3">
+                  {cities.map((city) => (
+                    <li>
+                      <a
+                        href={`/communities/${city.slug}/`}
+                        class="flex min-h-[48px] items-center gap-2 rounded-lg border border-silver-light bg-white px-4 py-3 font-heading font-semibold text-navy transition-colors hover:border-brandblue hover:text-brandblue-text"
+                      >
+                        <Icon name="map-pin" size={16} class="text-brandblue" />
+                        {city.data.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a href={`/communities/${county.slug}/`} class="mt-5 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-brandblue-text">
+                  {county.name} guide
+                  <Icon name="arrow-right" size={16} />
+                </a>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </Section>
+</PageLayout>

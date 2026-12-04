@@ -1,0 +1,44 @@
+---
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Button from '../Button.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<Section bg="offwhite" id="divorce">
+  <SectionHeading
+    eyebrow="Divorce Mortgage Planning"
+    title="Plan the Mortgage Before You Commit to the Housing Terms"
+    subtitle="Separate paths for homeowners going through a divorce and for the attorneys and mediators who advise them."
+    align="center"
+    class="mb-10"
+  />
+  <div class="grid gap-6 lg:grid-cols-2">
+    <article class="flex flex-col rounded-card border border-silver-light bg-white p-7 shadow-card md:p-8">
+      <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-brandblue-soft text-brandblue">
+        <Icon name="home" size={24} />
+      </span>
+      <h3 class="mt-5 text-h3 font-bold text-navy">For Homeowners</h3>
+      <p class="mt-3 flex-1 leading-relaxed text-graytext">
+        Keeping the home, buying out a spouse or buying again? Understand the financing side before the settlement terms
+        are final, and get the free Divorce &amp; Mortgage Guide.
+      </p>
+      <Button href="/divorce-mortgage-planning/" variant="primary" class="mt-6 self-start" icon="arrow-right">
+        Divorce Mortgage Planning
+      </Button>
+    </article>
+    <article class="flex flex-col rounded-card border border-silver-light bg-white p-7 shadow-card md:p-8">
+      <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-brandblue-soft text-brandblue">
+        <Icon name="scale" size={24} />
+      </span>
+      <h3 class="mt-5 text-h3 font-bold text-navy">For Attorneys &amp; Mediators</h3>
+      <p class="mt-3 flex-1 leading-relaxed text-graytext">
+        Request a Mortgage Feasibility Review for a client scenario. A written summary is available on request and is
+        released only with your client&rsquo;s permission.
+      </p>
+      <Button href="/divorce-mortgage-planning/attorneys/" variant="secondary" class="mt-6 self-start" icon="arrow-right">
+        Resources for Attorneys
+      </Button>
+    </article>
+  </div>
+</Section>

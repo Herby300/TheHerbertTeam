@@ -57,20 +57,28 @@ const outcomes = [
 
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
           <Button
-            href={site.applyUrl}
+            href="/schedule/"
             variant="primary"
             size="lg"
             icon="arrow-right"
-            external
-            track="begin_application"
+            track="schedule_click"
             trackParams={{ cta_location: 'home_hero' }}
           >
-            Apply Online
-          </Button>
-          <Button href="/schedule" variant="outline-white" size="lg" track="schedule">
             Book a Free Strategy Call
           </Button>
+          <Button href={site.phoneHref} variant="outline-white" size="lg" icon="phone" iconPosition="left">
+            Call {site.phone}
+          </Button>
         </div>
+        <p class="mt-4 text-sm text-silver-light">
+          Prefer to text?
+          <a
+            href={site.smsHref}
+            class="font-semibold text-white underline underline-offset-2 hover:text-brandblue"
+            data-track="phone_click"
+            data-track-params='{"cta_location":"home_hero","contact_method":"sms"}'
+          >Send a text to {site.phone}</a>.
+        </p>
       </div>
 
       {/*

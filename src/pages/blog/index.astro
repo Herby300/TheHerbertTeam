@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../../utils/posts';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Section from '../../components/Section.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
@@ -12,14 +12,12 @@ import { breadcrumbSchema } from '../../utils/seo';
 
 const crumbs = [
   { label: 'Home', href: '/' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Blog', href: '/blog/' },
 ];
 
 // Newest non-draft post is always featured. The optional `featured` frontmatter
 // flag is kept in the schema for compatibility but is not used for selection.
-const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const allPosts = await getPublishedPosts();
 
 const featured = allPosts[0];
 
@@ -171,4 +169,11 @@ const categories = [
       empty?.classList.toggle('hidden', visible > 0);
     });
   });
+
+  // /blog/?category=Divorce opens with that topic selected (used by the Divorce menu).
+  const requested = new URLSearchParams(window.location.search).get('category');
+  if (requested) {
+    const match = Array.from(filters).find((button) => button.dataset.categoryFilter === requested);
+    match?.click();
+  }
 </script>

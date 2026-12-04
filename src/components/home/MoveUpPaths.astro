@@ -1,0 +1,44 @@
+---
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Button from '../Button.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<Section bg="white" id="move-up">
+  <SectionHeading
+    eyebrow="Move-Up Strategies"
+    title="Ready for the Next Home? There Is More Than One Way to Get There."
+    align="center"
+    class="mb-10"
+  />
+  <div class="grid gap-6 lg:grid-cols-2">
+    <article class="flex flex-col rounded-card border border-silver-light bg-offwhite p-7 shadow-card md:p-8">
+      <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-brandblue-soft text-brandblue">
+        <Icon name="arrow-up-right" size={24} />
+      </span>
+      <h3 class="mt-5 text-h3 font-bold text-navy">Buy Now. Sell Later.</h3>
+      <p class="mt-3 flex-1 leading-relaxed text-graytext">
+        Coordinate your next purchase with the sale of your current home, so you can make an offer without waiting to sell
+        first. With the Purchase EDGE Guarantee and conventional financing, you may be able to qualify based on your new
+        mortgage payment alone. Eligibility and conditions apply; see the program page for details.
+      </p>
+      <Button href="/solutions/buy-before-you-sell/" variant="primary" class="mt-6 self-start" icon="arrow-right">
+        See How Buy Now, Sell Later Works
+      </Button>
+    </article>
+    <article class="flex flex-col rounded-card border border-silver-light bg-offwhite p-7 shadow-card md:p-8">
+      <span class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-brandblue-soft text-brandblue">
+        <Icon name="key-round" size={24} />
+      </span>
+      <h3 class="mt-5 text-h3 font-bold text-navy">Keep Your Home as a Rental</h3>
+      <p class="mt-3 flex-1 leading-relaxed text-graytext">
+        Move up and keep your current home, along with its existing mortgage. We look at whether you can carry both
+        homes, how eligible projected rent may be considered, and whether home equity could help with the next down payment.
+      </p>
+      <Button href="/solutions/keep-your-home-as-a-rental/" variant="primary" class="mt-6 self-start" icon="arrow-right">
+        Explore the Rental Strategy
+      </Button>
+    </article>
+  </div>
+</Section>

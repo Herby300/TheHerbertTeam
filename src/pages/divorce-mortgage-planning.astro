@@ -8,6 +8,7 @@ import Accordion from '../components/ui/Accordion.astro';
 import AccordionItem from '../components/ui/AccordionItem.astro';
 import { site, divorceGuide, formBase } from '../data/site';
 import DivorceGuideModal from '../components/forms/DivorceGuideModal.astro';
+import RelatedReading from '../components/sections/RelatedReading.astro';
 import { breadcrumbSchema, faqSchema, serviceSchema, combineSchema } from '../utils/seo';
 
 const guideFormUrl = `${formBase}${divorceGuide.formId}`;
@@ -15,7 +16,7 @@ const guideCover = '/images/lead-magnets/divorce-mortgage-guide-cover.webp';
 
 const crumbs = [
   { label: 'Home', href: '/' },
-  { label: 'Divorce Mortgage Planning', href: '/divorce-mortgage-planning' },
+  { label: 'Divorce Mortgage Planning', href: '/divorce-mortgage-planning/' },
 ];
 
 const options = [
@@ -48,6 +49,12 @@ const faqs = [
   { q: 'What is an owelty lien in a Texas divorce?', a: 'An owelty of partition can be used in connection with the division of a Texas homestead when one spouse owes the other money as part of the property division. Attorneys and title professionals handle the legal documents; the mortgage analysis evaluates financing based on that structure.' },
   { q: 'Can my spouse assume our mortgage?', a: 'Possibly. Assumption rules depend on the loan type, loan documents, servicer requirements, and the financial qualifications of the spouse who would assume the obligation.' },
   { q: 'What happens to a VA loan during divorce?', a: 'The answer depends on who used VA entitlement, who will retain the property, who is obligated on the mortgage, and whether an assumption, release of liability, refinance, or sale is appropriate.' },
+  { q: 'Will missed payments on our joint mortgage affect my credit?', a: 'They can. If you are both borrowers on the loan, a late or missed payment may be reported on each borrower’s credit, regardless of what the divorce agreement says about who pays. Keeping the payment current while the housing plan is decided can protect both of you. How payments are handled in the meantime is a question for your attorney.' },
+  { q: 'Should we sell the house or should one of us keep it?', a: 'It depends on your goals, the equity, and whether the spouse keeping the home can afford it and qualify for any needed financing on their own. A mortgage review can compare the financing side of keeping the home with selling and buying again. Legal and tax questions about either choice belong with your attorney and tax professional.' },
+  { q: 'Can I keep our low interest rate by assuming the mortgage?', a: 'Possibly. Some loans may allow the spouse keeping the home to assume the existing mortgage, which can keep its current rate and terms. Availability depends on the loan type, the servicer’s requirements, and the assuming spouse’s qualifications. An assumption does not by itself fund an equity buyout, so that may need a separate plan.' },
+  { q: 'What documents will I need for a mortgage review during divorce?', a: 'Usually the proposed or final divorce decree or settlement terms, current mortgage statements, recent income documentation, recent bank statements, and documentation of any support paid or received. The exact list depends on the loan program and your situation, so we will give you a specific checklist.' },
+  { q: 'How do community and separate property rules affect the mortgage?', a: 'California and Texas both follow community property rules, which can affect how the home and debts are treated in a divorce. Those are legal questions for your attorney. The mortgage review works from the property division your attorney helps establish and looks at whether the financing fits it.' },
+  { q: 'Can my spouse’s debts affect my mortgage if I am the only borrower?', a: 'They can in some cases. Lenders generally count the debts you are obligated on. In community property states, some loan programs may also consider a non-borrowing spouse’s debts. Whether that applies depends on the program and your circumstances, and questions about who is legally responsible for a debt belong with your attorney.' },
   { q: 'When should I speak with a mortgage professional during divorce?', a: 'Ideally, before the housing portion of the divorce is finalized. That gives you and your legal team time to understand whether the proposed housing arrangement appears financially achievable before deadlines and obligations are established.' },
 ];
 
@@ -55,7 +62,7 @@ const schema = combineSchema(
   serviceSchema({
     name: 'Divorce Mortgage Planning',
     description: 'Mortgage planning for homeowners navigating divorce, including equity buyouts, refinance feasibility, support-income considerations, and replacement-home qualification.',
-    url: '/divorce-mortgage-planning',
+    url: '/divorce-mortgage-planning/',
   }),
   breadcrumbSchema(crumbs),
   faqSchema(faqs)
@@ -82,7 +89,7 @@ const schema = combineSchema(
         A divorce decree can require a refinance or equity buyout. It cannot guarantee mortgage approval. The best time to uncover a financing problem is before the final terms make it an obligation.
       </p>
       <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-        <Button href="/schedule" variant="primary" icon="arrow-right" track="schedule">Request a Mortgage Feasibility Review</Button>
+        <Button href="/schedule/" variant="primary" icon="arrow-right" track="schedule_click">Request a Mortgage Feasibility Review</Button>
         <Button href={guideFormUrl} class="divorce-guide-trigger" variant="secondary" icon="book-open">Download the Free Guide</Button>
       </div>
     </div>
@@ -133,7 +140,7 @@ const schema = combineSchema(
           ))}
         </ul>
         <div class="mt-8">
-          <Button href="/schedule" variant="primary" icon="arrow-right" track="schedule">Schedule My Mortgage Feasibility Review</Button>
+          <Button href="/schedule/" variant="primary" icon="arrow-right" track="schedule_click">Schedule My Mortgage Feasibility Review</Button>
         </div>
       </div>
       <div class="rounded-card border border-silver-light bg-offwhite p-7 shadow-card md:p-8">
@@ -302,12 +309,12 @@ const schema = combineSchema(
         <p class="text-eyebrow font-heading font-semibold uppercase tracking-wide text-brandblue">Second Opinion</p>
         <h3 class="mt-3 font-heading text-h3 text-navy">Complex scenarios deserve a complete review before accepting “it can’t be done.”</h3>
         <p class="mt-4 text-sm leading-relaxed text-graytext">Not every VA/owelty transaction will qualify. The point is to evaluate the actual structure before assuming there are no options.</p>
-        <Button href="/schedule" variant="primary" class="mt-6" icon="arrow-right" track="schedule" fullWidth>Get a Second Mortgage Opinion</Button>
+        <Button href="/schedule/" variant="primary" class="mt-6" icon="arrow-right" track="schedule_click" fullWidth>Get a Second Mortgage Opinion</Button>
       </div>
     </div>
   </Section>
 
-  <Section bg="navy" padding="sm">
+  <Section bg="navy" padding="sm" id="guide">
     <div class="grid items-center gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
       <div class="mx-auto max-w-xs">
         <img src={guideCover} alt="Cover of Divorce & the Mortgage, a homeowner's guide from The Herbert Team" width="1103" height="1426" loading="lazy" class="w-full rounded-lg shadow-2xl" />
@@ -319,7 +326,7 @@ const schema = combineSchema(
         <p class="mt-5 max-w-2xl leading-relaxed text-silver-light">Use the guide to understand title versus mortgage liability, equity buyouts, support income, Texas owelty considerations, VA scenarios, and the questions to answer before finalizing the housing terms.</p>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
           <Button href={guideFormUrl} class="divorce-guide-trigger" variant="primary" icon="book-open">Download the Free Guide</Button>
-          <Button href="/schedule" variant="secondary" track="schedule">Request a Feasibility Review</Button>
+          <Button href="/schedule/" variant="secondary" track="schedule_click">Request a Feasibility Review</Button>
         </div>
       </div>
     </div>
@@ -334,13 +341,15 @@ const schema = combineSchema(
     </div>
   </Section>
 
+  <RelatedReading category="Divorce" title="Divorce & Mortgage Articles" />
+
   <Section bg="white">
     <div class="mx-auto max-w-5xl rounded-card bg-navy p-8 text-center shadow-card md:p-12">
       <p class="text-eyebrow font-heading font-semibold uppercase tracking-wide text-gold">Qualify Before You Commit</p>
       <h2 class="mt-3 text-h2 text-white">Do Not Commit to the Housing Terms Until You Understand the Mortgage Behind Them</h2>
       <p class="mx-auto mt-5 max-w-3xl text-body-lg leading-relaxed text-silver-light">Whether you are considering keeping the home, completing an equity buyout, purchasing another property, or simply trying to understand your options, the first step is to run the numbers.</p>
       <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-        <Button href="/schedule" variant="primary" icon="arrow-right" track="schedule">Request My Mortgage Feasibility Review</Button>
+        <Button href="/schedule/" variant="primary" icon="arrow-right" track="schedule_click">Request My Mortgage Feasibility Review</Button>
         <Button href={guideFormUrl} class="divorce-guide-trigger" variant="secondary" icon="book-open">Download the Divorce & Mortgage Guide</Button>
       </div>
       <div class="mt-8 border-t border-white/15 pt-6 text-sm leading-relaxed text-silver-light">
@@ -354,7 +363,7 @@ const schema = combineSchema(
     <div class="mx-auto max-w-4xl text-center">
       <h2 class="font-heading text-h3 text-navy">Are You an Attorney or Mediator?</h2>
       <p class="mt-3 text-graytext">Explore mortgage feasibility reviews and written summaries to support your client’s housing decisions.</p>
-      <Button href="/divorce-mortgage-planning/attorneys" variant="secondary" class="mt-5">Resources for Attorneys &amp; Mediators</Button>
+      <Button href="/divorce-mortgage-planning/attorneys/" variant="secondary" class="mt-5">Resources for Attorneys &amp; Mediators</Button>
     </div>
   </Section>
   <DivorceGuideModal />

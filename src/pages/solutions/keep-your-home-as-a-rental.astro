@@ -1,0 +1,98 @@
+---
+import ProgramLayout from '../../layouts/ProgramLayout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { getSolution } from '../../data/solutions';
+
+const solution = getSolution('keep-your-home-as-a-rental');
+
+const benefits = [
+  { icon: 'key-round', title: 'Keep your existing mortgage', text: 'The loan on your current home, with its existing rate and terms, stays in place.' },
+  { icon: 'home', title: 'Rent may offset costs', text: 'Rent can help cover the mortgage, taxes, insurance and upkeep on the home you keep.' },
+  { icon: 'trending-up', title: 'Long-term ownership', text: 'You keep the home for the long run instead of selling it now.' },
+];
+
+const risks = [
+  { icon: 'clock', title: 'Vacancy', text: 'There may be stretches with no tenant, when you carry both payments yourself.' },
+  { icon: 'hammer', title: 'Repairs', text: 'Rentals need maintenance, and big repairs don’t wait for a convenient time.' },
+  { icon: 'calculator', title: 'Operating costs', text: 'Insurance, taxes, property management and turnover costs add up.' },
+  { icon: 'scale', title: 'Added debt', text: 'Two mortgages, plus any equity line, increase what you owe and what you need to qualify for.' },
+  { icon: 'list-checks', title: 'Qualification conditions', text: 'Rental income is counted only in part and only with documentation. Requirements depend on the loan program and lender review.' },
+];
+---
+
+<ProgramLayout program={solution} kind="solution">
+  <Section slot="after-benefits" bg="white">
+    <SectionHeading
+      eyebrow="Weigh It Honestly"
+      title="The Upside and the Risks of Keeping Your Home"
+      subtitle="Keeping a home as a rental can be a good long-term move, but only if the numbers still work in the months when things don’t go to plan."
+      align="center"
+      class="mb-12"
+    />
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <h3 class="font-heading text-lg font-bold text-navy">Potential benefits</h3>
+        <ul class="mt-5 space-y-4">
+          {
+            benefits.map((item) => (
+              <li class="flex gap-4 rounded-card border border-silver-light bg-offwhite p-5">
+                <Icon name={item.icon} size={22} class="mt-0.5 shrink-0 text-brandblue" />
+                <span>
+                  <span class="block font-heading font-semibold text-navy">{item.title}</span>
+                  <span class="mt-1 block text-[0.9375rem] leading-relaxed text-graytext">{item.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-heading text-lg font-bold text-navy">Risks to plan for</h3>
+        <ul class="mt-5 space-y-4">
+          {
+            risks.map((item) => (
+              <li class="flex gap-4 rounded-card border border-silver-light bg-white p-5 shadow-card">
+                <Icon name={item.icon} size={22} class="mt-0.5 shrink-0 text-brandblue" />
+                <span>
+                  <span class="block font-heading font-semibold text-navy">{item.title}</span>
+                  <span class="mt-1 block text-[0.9375rem] leading-relaxed text-graytext">{item.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section slot="before-faq" bg="offwhite">
+    <div class="mx-auto max-w-3xl">
+      <SectionHeading eyebrow="An Example" title="How One Move-Up Plan Might Look" align="left" />
+      <div class="mt-6 space-y-4 text-body-lg leading-relaxed text-graytext">
+        <p>
+          Picture a homeowner with a mortgage they’d like to keep who needs more space. Rather than sell, they look at
+          keeping the current home as a rental and buying the next one.
+        </p>
+        <p>
+          First, they decide the goal is long-term ownership, not a quick sale. Next, we review whether their income and
+          savings can carry both homes, including a portion of the eligible projected rent from the current home, subject
+          to documentation and lender review. Because the next down payment depends on equity, we compare a home equity
+          line of credit with a home equity loan on the current home. Finally, we plan for months with no tenant and for
+          repairs before they make an offer.
+        </p>
+        <p>
+          This is an illustration, not a promise. Whether the strategy works depends on the actual numbers, the property,
+          the loan program and full lender review.
+        </p>
+      </div>
+      <div class="mt-8 rounded-card border-l-4 border-brandblue bg-white p-6 shadow-card">
+        <p class="leading-relaxed text-graytext">
+          <strong class="text-navy">Planning to sell instead?</strong> If you’d rather sell your current home after you buy,
+          compare <a href="/solutions/buy-before-you-sell/" class="font-semibold text-brandblue-text underline underline-offset-2 hover:text-brandblue-text-hover">Buy Now. Sell Later.</a>
+        </p>
+      </div>
+    </div>
+  </Section>
+</ProgramLayout>

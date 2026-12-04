@@ -1,0 +1,54 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import CountyHub from '../../components/communities/CountyHub.astro';
+import CommunityGuide from '../../components/communities/CommunityGuide.astro';
+import { counties, getCounty, type County } from '../../data/counties';
+
+// One route for both county hubs (src/data/counties.ts) and city guides (the
+// `communities` collection). Each path carries a `kind` that picks the template.
+export async function getStaticPaths() {
+  const guides = await getCollection('communities');
+
+  const countySlugs = new Set(counties.map((county) => county.slug));
+  const collisions = guides.filter((guide) => countySlugs.has(guide.slug)).map((guide) => guide.slug);
+  if (collisions.length > 0) {
+    throw new Error(`Community slug collision between a county hub and a city guide: ${collisions.join(', ')}`);
+  }
+  for (const guide of guides) {
+    const unknown = guide.data.counties.filter((slug) => !countySlugs.has(slug));
+    if (unknown.length > 0) {
+      throw new Error(`Community guide ${guide.slug} lists unknown county: ${unknown.join(', ')}`);
+    }
+  }
+
+  const byName = (a: CollectionEntry<'communities'>, b: CollectionEntry<'communities'>) =>
+    a.data.name.localeCompare(b.data.name);
+
+  return [
+    ...counties.map((county) => ({
+      params: { slug: county.slug },
+      props: {
+        kind: 'county' as const,
+        county,
+        cities: guides.filter((guide) => guide.data.counties.includes(county.slug)).sort(byName),
+      },
+    })),
+    ...guides.map((guide) => ({
+      params: { slug: guide.slug },
+      props: {
+        kind: 'city' as const,
+        guide,
+        counties: guide.data.counties.map((slug) => getCounty(slug)).filter((c): c is County => Boolean(c)),
+      },
+    })),
+  ];
+}
+
+type Props =
+  | { kind: 'county'; county: County; cities: CollectionEntry<'communities'>[] }
+  | { kind: 'city'; guide: CollectionEntry<'communities'>; counties: County[] };
+
+const props = Astro.props;
+---
+
+{props.kind === 'county' ? <CountyHub county={props.county} cities={props.cities} /> : <CommunityGuide guide={props.guide} counties={props.counties} />}

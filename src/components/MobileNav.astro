@@ -49,17 +49,30 @@ import { mainNav } from '../data/nav';
                 </button>
                 <div class="hidden pb-2" data-accordion-panel>
                   <ul class="space-y-0.5 border-l-2 border-brandblue-soft pl-4">
-                    <li>
-                      <a
-                        href={item.href}
-                        class="flex min-h-[44px] items-center py-2 font-heading text-sm font-semibold text-brandblue-text"
-                      >
-                        All {item.label}
-                      </a>
-                    </li>
+                    {item.overviewLabel && (
+                      <li>
+                        <a
+                          href={item.href}
+                          class="flex min-h-[44px] items-center py-2 font-heading text-sm font-semibold text-brandblue-text"
+                        >
+                          {item.overviewLabel}
+                        </a>
+                      </li>
+                    )}
                     {item.children.map((child) => (
                       <li>
-                        <a href={child.href} class="flex min-h-[44px] items-center py-2 text-sm text-charcoal">
+                        <a
+                          href={child.href}
+                          class="flex min-h-[44px] items-center py-2 text-sm text-charcoal"
+                          {...(child.href.startsWith('http')
+                            ? {
+                                target: '_blank',
+                                rel: 'noopener noreferrer',
+                                'data-track': 'begin_application',
+                                'data-track-params': '{"cta_location":"mobile_menu"}',
+                              }
+                            : {})}
+                        >
                           {child.label}
                         </a>
                       </li>
@@ -93,7 +106,8 @@ import { mainNav } from '../data/nav';
           Apply Now
         </a>
         <a
-          href="/schedule"
+          href="/schedule/"
+          data-track="schedule_click"
           class="flex min-h-[52px] w-full items-center justify-center rounded-lg border-2 border-navy px-6 py-3.5 font-heading font-semibold text-navy"
         >
           Book a Strategy Call

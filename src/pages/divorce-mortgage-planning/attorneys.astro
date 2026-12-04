@@ -9,7 +9,7 @@ import AccordionItem from '../../components/ui/AccordionItem.astro';
 import { site, formIds, formBase } from '../../data/site';
 import { breadcrumbSchema, faqSchema, combineSchema } from '../../utils/seo';
 
-const crumbs = [{ label: 'Home', href: '/' }, { label: 'Partners', href: '/partners' }, { label: 'Divorce Attorneys & Mediators', href: '/divorce-mortgage-planning/attorneys' }];
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Partners', href: '/partners/' }, { label: 'Divorce Attorneys & Mediators', href: '/divorce-mortgage-planning/attorneys/' }];
 const scenarios = [
   ['Keeping the Home', 'Review independent qualification, the proposed payment, available assets, and the financing needed to retain the property.'],
   ['Completing an Equity Buyout', 'Evaluate whether the proposed buyout can be financed and how the resulting mortgage affects the retaining spouse’s budget.'],
@@ -18,6 +18,7 @@ const scenarios = [
 ];
 const faqs = [
   { q: 'When should I involve a mortgage professional?', a: 'Before the housing terms are finalized, especially when a client expects to refinance, finance an equity buyout, use support income, or purchase another home. Early review creates time to address financing obstacles.' },
+  { q: 'Can I request a written summary for my client?', a: 'Yes. Attorneys and mediators can request a written Mortgage Feasibility Summary. It is released only with the client’s permission, and we will confirm what can be shared before anything is sent.' },
   { q: 'What will the Mortgage Feasibility Summary include?', a: 'A written overview of the scenarios reviewed, key assumptions, available mortgage paths, unresolved documentation or qualification issues, and recommended next steps. It is intended to support informed discussions with your client.' },
   { q: 'Is the summary a loan approval?', a: 'No. The summary reflects the information reviewed at that time. A loan approval depends on the applicable program, documentation, underwriting, property review, and other conditions. Changes to the proposed terms can change the analysis.' },
   { q: 'Can we discuss a scenario before referring a client?', a: 'Yes. Start with a general discussion without identifying client information. We can identify the mortgage questions to investigate and decide what a client-specific review would require.' },
@@ -31,7 +32,7 @@ const faqs = [
     <div class="mx-auto max-w-4xl text-center">
       <p class="text-body-lg text-graytext">A settlement can establish what a client must do with the home. A mortgage review helps determine whether the financing needed to carry out that plan is achievable.</p>
       <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-        <Button href="/schedule" track="schedule" icon="arrow-right">Discuss a Client Scenario</Button>
+        <Button href="/schedule/" track="schedule_click" icon="arrow-right">Discuss a Client Scenario</Button>
         <Button href="#request-review" variant="secondary">Request a Mortgage Feasibility Review</Button>
       </div>
       <p class="mt-5 text-sm text-graytext">{site.advisor} · {site.nmls} · Licensed in California &amp; Texas · Referrals in other states to fellow Planet Home Lending loan officers</p>
@@ -63,6 +64,7 @@ const faqs = [
         <p class="text-eyebrow font-heading font-semibold uppercase tracking-wide text-gold">A Written Resource for the Discussion</p>
         <h2 class="mt-3 text-h2 text-white">The Mortgage Feasibility Summary</h2>
         <p class="mt-5 text-body-lg leading-relaxed text-silver-light">A branded, written summary that brings the mortgage analysis into a format you and your client can use when discussing housing options.</p>
+        <p class="mt-4 leading-relaxed text-silver-light">Attorneys and mediators can request a written Mortgage Feasibility Summary for a client scenario. It is released only with the client&rsquo;s permission.</p>
         <p class="mt-4 leading-relaxed text-silver-light">The purpose is to make the assumptions, obstacles, and next steps clear before the client commits to a financing obligation.</p>
         <Button href="#request-review" class="mt-7" variant="white">Request a Feasibility Review</Button>
       </div>
@@ -112,7 +114,7 @@ const faqs = [
         <SectionHeading eyebrow="Education for Your Clients" title="Give Clients a Clear Starting Point" align="left" />
         <p class="mt-5 text-body-lg text-graytext">See the same consumer resources your clients receive: plain-English explanations of keeping the home, buying out a spouse, mortgage liability, and buying again.</p>
         <p class="mt-4 text-graytext">The consumer page includes the free <em>Divorce &amp; the Mortgage</em> guide, available through a short request form.</p>
-        <Button href="/divorce-mortgage-planning" class="mt-7" icon="book-open">View the Client Page &amp; Guide</Button>
+        <Button href="/divorce-mortgage-planning/" class="mt-7" icon="book-open">View the Client Page &amp; Guide</Button>
       </div>
     </div>
   </Section>
@@ -128,7 +130,7 @@ const faqs = [
         <SectionHeading eyebrow="Let’s Review the Mortgage Question" title="Request a Mortgage Feasibility Review" align="left" />
         <p class="mt-5 text-body-lg text-graytext">Tell me how to reach you and the general housing question you would like to discuss. We will determine the next step together.</p>
         <p class="mt-4 text-sm leading-relaxed text-graytext">Please use your professional contact details. Save client financial documents and identifying information for the appropriate intake process.</p>
-        <div class="mt-7"><Button href="/schedule" variant="secondary" track="schedule">Discuss a Client Scenario</Button></div>
+        <div class="mt-7"><Button href="/schedule/" variant="secondary" track="schedule_click">Discuss a Client Scenario</Button></div>
         <p class="mt-6 text-graytext"><a href={site.phoneHref} class="underline">{site.phone}</a> · <a href={site.emailHref} class="underline">{site.email}</a></p>
       </div>
       <div class="rounded-card border border-silver-light bg-white p-4 shadow-card md:p-6">

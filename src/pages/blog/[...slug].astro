@@ -1,22 +1,14 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
 import { readTime } from '../../utils/format';
+import { getPublishedPosts, relatedPosts } from '../../utils/posts';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getPublishedPosts();
 
   return posts.map((post) => {
-    const sameCategory = posts.filter(
-      (other) => other.slug !== post.slug && other.data.category === post.data.category
-    );
-    const others = posts.filter(
-      (other) => other.slug !== post.slug && other.data.category !== post.data.category
-    );
-    const related = [...sameCategory, ...others]
-      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-      .slice(0, 3)
-      .map((entry) => ({ slug: entry.slug, data: entry.data }));
+    const related = relatedPosts(post, posts).map((entry) => ({ slug: entry.slug, data: entry.data }));
 
     return {
       params: { slug: post.slug },

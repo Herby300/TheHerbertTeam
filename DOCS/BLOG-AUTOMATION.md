@@ -14,6 +14,11 @@ How the weekly blog posts for theherbertteam.com are drafted, reviewed and publi
 
 Friday rotates by week of the month: week 1 First-Time, week 2 Move-Up, week 3 VA, week 4 Local (Central Texas or San Diego County). A fifth Friday uses First-Time.
 
+Internal links for the Friday rotation (link at least one where it fits naturally):
+
+- **Move-Up weeks:** [Buy Now, Sell Later](/solutions/buy-before-you-sell/) and [Keep Your Home as a Rental](/solutions/keep-your-home-as-a-rental/).
+- **Local weeks:** the [community guides](/communities/), the county hub for the area ([Travis County](/communities/travis-county-tx/), [Williamson County](/communities/williamson-county-tx/), [San Diego County](/communities/san-diego-county-ca/)) and the matching city guide ([Austin](/communities/austin-tx/), [Cedar Park](/communities/cedar-park-tx/), [Georgetown](/communities/georgetown-tx/), [San Diego](/communities/san-diego-ca/), [San Marcos](/communities/san-marcos-ca/), [Carlsbad](/communities/carlsbad-ca/)). Keep local facts to official city, county and school-district sources; no home prices, market numbers or school ratings.
+
 Check that every internal link exists in `src/pages/` or `src/content/blog/` before using it.
 
 ## Who drafts what, and when
