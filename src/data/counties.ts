@@ -130,6 +130,23 @@ export const counties: County[] = [
   },
 ];
 
+/**
+ * Areas covered by the community guides, for the site-wide FinancialService
+ * `areaServed`. Describes where clients are served, not office locations
+ * (the only home base is Cedar Park).
+ */
+export const serviceAreas = [
+  { type: 'AdministrativeArea', name: 'Travis County, TX' },
+  { type: 'AdministrativeArea', name: 'Williamson County, TX' },
+  { type: 'AdministrativeArea', name: 'San Diego County, CA' },
+  { type: 'City', name: 'Austin, TX' },
+  { type: 'City', name: 'Cedar Park, TX' },
+  { type: 'City', name: 'Georgetown, TX' },
+  { type: 'City', name: 'San Diego, CA' },
+  { type: 'City', name: 'San Marcos, CA' },
+  { type: 'City', name: 'Carlsbad, CA' },
+] as const;
+
 export function getCounty(slug: string): County | undefined {
   return counties.find((county) => county.slug === slug);
 }

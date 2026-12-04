@@ -1,0 +1,41 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  links: { label: string; href: string }[];
+  place: string;
+}
+
+const { links, place } = Astro.props;
+const notes: Record<string, string> = {
+  '/solutions/buy-before-you-sell/': 'Coordinate buying your next home with selling this one.',
+  '/solutions/keep-your-home-as-a-rental/': 'Move up and keep your current home.',
+  '/loan-programs/va-loans/': 'Use the home loan benefit you earned.',
+  '/first-time-home-buyer-playbook/': 'A free step-by-step roadmap for first-time buyers.',
+};
+---
+
+<div class="rounded-card border border-silver-light bg-white p-6 shadow-card md:p-8">
+  <h2 class="text-h3 font-bold text-navy">Financing a Move to {place}</h2>
+  <p class="mt-3 leading-relaxed text-graytext">
+    Whether you&rsquo;re moving up, using a VA benefit or buying your first home, start with the plan that fits your situation.
+  </p>
+  <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+    {
+      links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="group flex h-full items-start gap-3 rounded-lg border border-silver-light p-4 transition-colors hover:border-brandblue hover:bg-brandblue-soft"
+          >
+            <Icon name="arrow-right" size={18} class="mt-0.5 shrink-0 text-brandblue" />
+            <span>
+              <span class="block font-heading font-semibold text-navy group-hover:text-brandblue-text">{link.label}</span>
+              {notes[link.href] && <span class="mt-1 block text-sm text-graytext">{notes[link.href]}</span>}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

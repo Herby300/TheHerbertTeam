@@ -1,4 +1,5 @@
 import { site, socialProfiles } from '../data/site';
+import { serviceAreas } from '../data/counties';
 
 export const financialServiceSchema = {
   '@context': 'https://schema.org',
@@ -16,7 +17,10 @@ export const financialServiceSchema = {
     addressRegion: site.state,
     addressCountry: 'US',
   },
-  areaServed: site.licensedStates,
+  areaServed: [
+    ...site.licensedStates.map((name) => ({ '@type': 'State', name })),
+    ...serviceAreas.map((area) => ({ '@type': area.type, name: area.name })),
+  ],
   location: {
     '@type': 'Place',
     name: site.licensingOffice.name,

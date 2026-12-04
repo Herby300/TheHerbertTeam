@@ -1,0 +1,142 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import Section from '../Section.astro';
+import Icon from '../ui/Icon.astro';
+import FinancingLinks from './FinancingLinks.astro';
+import SourcesList from './SourcesList.astro';
+import EventsList from './EventsList.astro';
+import type { County } from '../../data/counties';
+import { breadcrumbSchema } from '../../utils/seo';
+
+interface Props {
+  guide: CollectionEntry<'communities'>;
+  counties: County[];
+}
+
+const { guide, counties } = Astro.props;
+const { data } = guide;
+const { Content } = await guide.render();
+const primary = counties[0];
+const href = `/communities/${guide.slug}/`;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Communities', href: '/communities/' },
+  ...(primary ? [{ label: primary.name, href: `/communities/${primary.slug}/` }] : []),
+  { label: data.name, href },
+];
+---
+
+<PageLayout
+  title={data.seoTitle ?? `${data.name}, ${data.state} Community Guide`}
+  description={data.description}
+  heroEyebrow="Community Guide"
+  heroTitle={`${data.name}, ${data.state}`}
+  heroSubtitle={data.summary}
+  crumbs={crumbs}
+  schema={breadcrumbSchema(crumbs)}
+>
+  <Section bg="white">
+    <div class="mx-auto max-w-4xl space-y-12">
+      <div class="prose-content space-y-4 text-body-lg leading-relaxed text-graytext">
+        <Content />
+      </div>
+
+      <div class="rounded-card border border-silver-light bg-offwhite p-6 md:p-8">
+        <h2 class="text-h3 font-bold text-navy">Housing at a Glance</h2>
+        <p class="mt-3 leading-relaxed text-graytext">{data.housing}</p>
+      </div>
+
+      <div>
+        <h2 class="text-h3 font-bold text-navy">School Districts</h2>
+        <ul class="mt-4 space-y-2">
+          {
+            data.schoolDistricts.map((district) => (
+              <li class="flex flex-wrap gap-x-3">
+                <a href={district.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-brandblue-text underline underline-offset-2 hover:text-brandblue-text-hover">
+                  {district.name}
+                </a>
+                {district.boundaryUrl && (
+                  <a href={district.boundaryUrl} target="_blank" rel="noopener noreferrer" class="text-sm text-graytext underline underline-offset-2">
+                    Attendance-zone lookup
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+        {data.schoolNote && <p class="mt-4 text-[0.9375rem] leading-relaxed text-graytext">{data.schoolNote}</p>}
+      </div>
+
+      {
+        data.activities.length > 0 && (
+          <div>
+            <h2 class="text-h3 font-bold text-navy">Parks, Libraries and Things to Do</h2>
+            <ul class="mt-4 space-y-3">
+              {data.activities.map((item) => (
+                <li class="flex items-start gap-3">
+                  <Icon name="map-pin" size={18} class="mt-1 shrink-0 text-brandblue" />
+                  <span class="leading-relaxed text-graytext">
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-brandblue-text">
+                        {item.text}
+                      </a>
+                    ) : (
+                      item.text
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      {
+        data.military.length > 0 && (
+          <div>
+            <h2 class="text-h3 font-bold text-navy">Nearby Military Installations</h2>
+            <ul class="mt-4 space-y-2">
+              {data.military.map((item) => (
+                <li class="leading-relaxed text-graytext">
+                  {item.text}{' '}
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-sm text-brandblue-text underline underline-offset-2">
+                    Official source
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      <div>
+        <h2 class="text-h3 font-bold text-navy">Events</h2>
+        <div class="mt-4">
+          <EventsList events={data.events} calendars={data.officialCalendars} />
+        </div>
+      </div>
+
+      <FinancingLinks links={data.financingLinks} place={data.name} />
+
+      {
+        counties.length > 0 && (
+          <p class="text-[0.9375rem] text-graytext">
+            Part of{' '}
+            {counties.map((county, index) => (
+              <>
+                {index > 0 && (index === counties.length - 1 ? ' and ' : ', ')}
+                <a href={`/communities/${county.slug}/`} class="font-semibold text-brandblue-text underline underline-offset-2">
+                  {county.name}
+                </a>
+              </>
+            ))}
+            . See the <a href="/communities/" class="font-semibold text-brandblue-text underline underline-offset-2">community guides</a> for nearby areas.
+          </p>
+        )
+      }
+
+      <SourcesList sources={data.sources} reviewedDate={data.reviewedDate} />
+    </div>
+  </Section>
+</PageLayout>
