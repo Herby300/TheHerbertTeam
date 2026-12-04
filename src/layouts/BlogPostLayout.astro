@@ -10,6 +10,7 @@ import Button from '../components/Button.astro';
 import Icon from '../components/ui/Icon.astro';
 import { site } from '../data/site';
 import { formatDate } from '../utils/format';
+import { isScheduled } from '../utils/posts';
 import { articleSchema, breadcrumbSchema, combineSchema } from '../utils/seo';
 import type { CollectionEntry } from 'astro:content';
 
@@ -21,6 +22,8 @@ interface Props {
 
 const { post, readingMinutes, related } = Astro.props;
 const { title, seoTitle, description, pubDate, updatedDate, category, image, imageAlt, author } = post.data;
+// Preview and local builds only: a future-dated post being reviewed before its publish date.
+const scheduled = isScheduled(post);
 
 const playbookCtaSlugs = ['first-time-buyer-mistakes', 'how-much-house-should-i-buy'];
 const showPlaybookCta = playbookCtaSlugs.includes(post.slug);
@@ -46,6 +49,13 @@ const schema = combineSchema(
 
 <Layout title={seoTitle ?? title} description={description} image={image} type="article" schema={schema}>
   <article>
+    {
+      scheduled && (
+        <div role="note" class="border-b border-gold/40 bg-gold/15 py-3 text-center text-sm font-semibold text-navy">
+          Preview: scheduled for {formatDate(pubDate)}. This post is hidden on the live site until then.
+        </div>
+      )
+    }
     <header class="border-b border-silver-light bg-offwhite py-10 md:py-14">
       <Container>
         <Breadcrumbs crumbs={crumbs} class="mb-6" />

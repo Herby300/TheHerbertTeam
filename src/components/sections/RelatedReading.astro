@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../../utils/posts';
 import Section from '../Section.astro';
 import BlogCard from '../ui/BlogCard.astro';
 
@@ -15,7 +15,7 @@ interface Props {
 
 const { slugs, category, title = 'Related Reading', limit = 3, bg = 'white' } = Astro.props;
 
-const posts = await getCollection('blog', ({ data }) => !data.draft);
+const posts = await getPublishedPosts();
 const bySlug = new Map<string, (typeof posts)[number]>(posts.map((post) => [post.slug, post]));
 
 const picked = slugs
