@@ -4,7 +4,7 @@ state: CA
 counties: ['san-diego-county-ca']
 summary: A coastal city with beaches and bays, Balboa Park, a city library system and several Navy installations nearby.
 seoTitle: 'San Diego, CA Community Guide'
-description: 'An official-source guide to San Diego for homebuyers: beaches and parks, the public library, San Diego Unified school lookups, city calendars and financing options.'
+description: 'An official-source guide to San Diego for homebuyers: beaches, parks, the public library, San Diego Unified lookups, city calendars and financing options.'
 reviewedDate: 2026-12-04
 housing: 'San Diego has a wide variety of housing, from older homes in long-established neighborhoods to newer construction, along with condominiums and townhomes. Neighborhoods differ a great deal in setting and home style, from coastal areas to inland communities.'
 schoolDistricts:

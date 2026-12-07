@@ -16,6 +16,8 @@ interface Props {
   imageWidth?: number;
   imageHeight?: number;
   canonical?: string;
+  /** Omit canonical and og:url (the 404 page has no URL of its own). */
+  noCanonical?: boolean;
   type?: 'website' | 'article' | 'profile';
   noindex?: boolean;
   schema?: object;
@@ -29,6 +31,7 @@ const {
   imageWidth,
   imageHeight,
   canonical,
+  noCanonical = false,
   type,
   noindex = false,
   schema,
@@ -54,6 +57,7 @@ const robotsNoindex = noindex || !isProductionBuild();
       imageWidth={imageWidth}
       imageHeight={imageHeight}
       canonical={canonical}
+      noCanonical={noCanonical}
       type={type}
       noindex={robotsNoindex}
       schema={schema}

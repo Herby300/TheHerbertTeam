@@ -9,6 +9,7 @@ interface Props {
   imageWidth?: number;
   imageHeight?: number;
   canonical?: string;
+  noCanonical?: boolean;
   type?: 'website' | 'article' | 'profile';
   noindex?: boolean;
   schema?: object;
@@ -21,6 +22,7 @@ const {
   imageWidth,
   imageHeight,
   canonical,
+  noCanonical = false,
   type = 'website',
   noindex = false,
   schema,
@@ -30,7 +32,10 @@ const base = Astro.site ?? new URL(site.url);
 const canonicalUrl = canonical ? new URL(canonical, base).toString() : new URL(Astro.url.pathname, base).toString();
 const imageUrl = new URL(image, base).toString();
 // Titles with an explicit suffix are already complete search-result titles.
-const fullTitle = title.includes(' | ') ? title : `${title} | ${site.name}`;
+// Titles that would pass 60 characters with the brand suffix are used as-is.
+const suffix = ` | ${site.name}`;
+const fullTitle =
+  title.includes(' | ') || title.length + suffix.length > 60 ? title : `${title}${suffix}`;
 const resolvedWidth =
   typeof imageWidth === 'number' && imageWidth > 0
     ? imageWidth
@@ -49,7 +54,7 @@ const hasImageDimensions =
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalUrl} />
+{!noCanonical && <link rel="canonical" href={canonicalUrl} />}
 
 <meta name="author" content={site.advisor} />
 <meta name="theme-color" content="#010E71" />
@@ -57,7 +62,7 @@ const hasImageDimensions =
 {!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
 
 <meta property="og:type" content={type} />
-<meta property="og:url" content={canonicalUrl} />
+{!noCanonical && <meta property="og:url" content={canonicalUrl} />}
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={imageUrl} />

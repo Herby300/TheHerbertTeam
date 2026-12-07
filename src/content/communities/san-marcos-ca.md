@@ -4,7 +4,7 @@ state: CA
 counties: ['san-diego-county-ca']
 summary: An inland North County San Diego city with an extensive trail network, city parks and San Marcos Unified schools.
 seoTitle: 'San Marcos, CA Community Guide'
-description: 'An official-source guide to San Marcos, California for homebuyers: trails and parks, San Marcos Unified attendance areas, city events and financing options.'
+description: 'An official-source guide to San Marcos, California for homebuyers: trails, parks, San Marcos Unified attendance areas, city events and financing options.'
 reviewedDate: 2026-12-04
 housing: 'San Marcos offers a mix of single-family neighborhoods, townhomes and condominiums, including both established areas and newer communities. Settings range from neighborhoods near the city center to homes closer to open space and trails.'
 schoolDistricts:

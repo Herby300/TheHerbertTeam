@@ -173,7 +173,7 @@ export const solutions: Solution[] = [
     heroImage: '/images/solutions/down-payment-assistance.webp',
     seoTitle: 'Down Payment Assistance in Texas | TSAHC',
     seoDescription:
-      'Texas down payment assistance explained: TSAHC and TDHCA grants, forgivable second liens, city programs, income limits, and stacking with FHA or conventional.',
+      'Texas down payment assistance explained: TSAHC and TDHCA grants, forgivable second liens, city programs, income limits and use with FHA or conventional.',
     heroHeading: 'The Down Payment Is Smaller Than You Think.',
     intro:
       'The single most common reason people delay buying is the belief that they need 20% down. In Texas, between statewide programs through TSAHC and TDHCA, city and county programs, and lender-funded assistance, a meaningful share of buyers can get into a home with a fraction of that — sometimes with almost nothing out of pocket beyond earnest money and inspections.',
@@ -279,7 +279,7 @@ export const solutions: Solution[] = [
     heroImage: '/images/solutions/first-time-homebuyers.webp',
     seoTitle: 'First Time Home Buyer Programs in Texas',
     seoDescription:
-      'A first-time homebuyer guide for Texas: how much cash you really need, the seven-step process, down payment assistance, and the fears that keep buyers renting.',
+      'A first-time homebuyer guide for Texas: how much cash you need, the seven-step process, down payment assistance and the fears that keep buyers renting.',
     heroHeading: 'Your First Home, Without the Guesswork.',
     intro:
       'Nobody teaches this. You are expected to make the largest financial decision of your life using advice from a coworker and a rate you saw in an ad. My approach with first-time buyers is education first: we talk through your budget, your credit, your timeline, and your options before anyone fills out an application. There is no pressure to buy right now — if the right answer is to wait six months and fix two things, I will say so.',

@@ -17,6 +17,7 @@
     "contact-sheet": "node scripts/contact-sheet.mjs",
     "audit:seo": "node scripts/audit-seo.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "logo": "node scripts/build-header-logo.mjs"
   },
   "dependencies": {

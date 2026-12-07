@@ -4,7 +4,7 @@ state: CA
 counties: ['san-diego-county-ca']
 summary: A coastal North County San Diego city with beaches, lagoons, trails, three city libraries and four public school districts.
 seoTitle: 'Carlsbad, CA Community Guide'
-description: 'An official-source guide to Carlsbad, California for homebuyers: beaches, lagoons and trails, libraries, the four school districts that serve the city and financing options.'
+description: 'An official-source guide to Carlsbad, California for homebuyers: beaches, lagoons, trails, libraries, the four school districts and financing options.'
 reviewedDate: 2026-12-04
 housing: 'Carlsbad offers single-family homes, townhomes and condominiums, from established neighborhoods to newer planned communities. Settings range from areas near the coast to inland neighborhoods closer to lagoons and open space.'
 schoolDistricts:

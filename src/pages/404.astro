@@ -62,6 +62,7 @@ const popular = [
   title="Page Not Found"
   description="The page you were looking for is not here. Find loan programs, free guides, the mortgage calculator, the blog, or reach Jason Herbert directly."
   noindex
+  noCanonical
 >
   <section class="bg-navy py-16 md:py-24">
     <Container>
@@ -137,6 +138,20 @@ const popular = [
 </Layout>
 
 <script>
+  import { trackEvent } from '../utils/tracking';
+
+  // Path only (no query string) and the referring host: no personal data.
+  let referrerHost = 'direct';
+  try {
+    if (document.referrer) referrerHost = new URL(document.referrer).hostname || 'direct';
+  } catch {
+    /* malformed referrer: keep "direct" */
+  }
+  trackEvent('page_not_found', {
+    missing_path: window.location.pathname,
+    referrer_host: referrerHost,
+  });
+
   const input = document.getElementById('page-search') as HTMLInputElement | null;
   const list = document.getElementById('page-list');
   const empty = document.getElementById('page-search-empty');
