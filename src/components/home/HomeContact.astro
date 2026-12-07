@@ -15,7 +15,7 @@ import { site } from '../../data/site';
         Book a Free Strategy Call
       </Button>
       <Button href={site.phoneHref} variant="outline-white" size="lg" icon="phone" iconPosition="left">Call</Button>
-      <Button href={site.smsHref} variant="outline-white" size="lg" icon="message-circle" iconPosition="left" track="phone_click" trackParams={{ cta_location: 'home_contact', contact_method: 'sms' }}>
+      <Button href={site.smsHref} variant="outline-white" size="lg" icon="message-circle" iconPosition="left" track="text_click" trackParams={{ cta_location: 'home_contact', contact_method: 'sms' }}>
         Text
       </Button>
       <Button href="/contact/" variant="outline-white" size="lg">Send a Message</Button>
