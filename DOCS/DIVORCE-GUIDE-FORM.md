@@ -8,7 +8,7 @@ Before publication, configure this form in Pivot Point:
 
 1. Require name, email, and phone.
 2. Set the successful-submission action to redirect to:
-   https://www.theherbertteam.com/divorce-mortgage-planning/thank-you
+   https://www.theherbertteam.com/divorce-mortgage-planning/thank-you/
 3. Verify a successful submission creates the expected CRM contact and reaches the guide download page. Do not treat validation failures as success.
 
 The website does not infer success from generic iframe messages. CRM validation and the CRM redirect control delivery. The PDF remains a public static resource; this is lead capture, not access control. The thank-you page is noindex.
