@@ -4,7 +4,8 @@
 #   1. A blog post arrives as a pull request (for example the Monday rate report,
 #      opened by the Sunday scheduled task). Vercel builds a preview for it.
 #   2. Jason reviews the preview and adds the label "ready-to-publish".
-#   3. Every weekday morning (about 6 a.m. Central) this workflow merges each
+#   3. Every weekday morning (about 6 a.m. Central, with backup runs later in the
+#      morning) this workflow merges each
 #      labeled pull request whose post pubDate is today or earlier (Central time).
 #      Vercel then deploys main, and the post is live.
 #   A label added on or after the publish date merges right away.
@@ -21,6 +22,11 @@ on:
     # 11:05 and 12:05 UTC cover 6:05 a.m. Central in both daylight and standard time.
     - cron: '5 11 * * 1-5'
     - cron: '5 12 * * 1-5'
+    # Backup runs, because GitHub sometimes delays or skips scheduled runs when it's busy.
+    # 14:05 and 16:05 UTC are 8:05 and 10:05 a.m. Central in standard time
+    # (9:05 and 11:05 a.m. in daylight time). A post that's already merged is skipped.
+    - cron: '5 14 * * 1-5'
+    - cron: '5 16 * * 1-5'
   pull_request:
     types: [labeled]
   workflow_dispatch:
