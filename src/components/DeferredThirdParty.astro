@@ -44,14 +44,32 @@ const elfsightSrc = 'https://elfsightcdn.com/platform.js';
 
 {
   ga4 && (
-    <script is:inline define:vars={{ ga4Id: ga4 }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', ga4Id);
+    <script is:inline define:vars={{ ga4Id: ga4, ga4Hosts: ['www.theherbertteam.com', 'theherbertteam.com'] }}>
+      // GA4 counts only the live site. Vercel previews are production builds, so
+      // this is decided in the browser by hostname, not by an env variable.
+      // ?ga_debug=1 enables GA4 on any host (DebugView) for this tab; ?ga_debug=0 turns it off.
+      (function () {
+        var debug = false;
+        try {
+          var flag = new URLSearchParams(window.location.search).get('ga_debug');
+          if (flag === '1') sessionStorage.setItem('ga_debug', '1');
+          if (flag === '0') sessionStorage.removeItem('ga_debug');
+          debug = sessionStorage.getItem('ga_debug') === '1';
+        } catch (e) {
+          /* storage blocked: fall back to the URL flag only */
+          debug = /[?&]ga_debug=1(&|$)/.test(window.location.search);
+        }
+        if (!debug && ga4Hosts.indexOf(window.location.hostname) === -1) return;
+
+        window.__herbertGa4 = true;
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', ga4Id, debug ? { debug_mode: true } : {});
+      })();
     </script>
   )
 }
@@ -96,7 +114,7 @@ const elfsightSrc = 'https://elfsightcdn.com/platform.js';
       for (var i = 0; i < events.length; i++) {
         window.removeEventListener(events[i], loadDeferredThirdParty, true);
       }
-      if (ga4Id) {
+      if (ga4Id && window.__herbertGa4) {
         inject('https://www.googletagmanager.com/gtag/js?id=' + ga4Id, 'ga4-gtag');
       }
       if (gtmId) {

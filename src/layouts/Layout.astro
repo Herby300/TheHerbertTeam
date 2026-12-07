@@ -121,12 +121,24 @@ const robotsNoindex = noindex || !isProductionBuild();
 
     <script>
       // ---------------------------------------------------------- tracking
-      import { noteUserGesture, track, type TrackEvent } from '../utils/tracking';
+      import {
+        deferLead,
+        flushPendingLead,
+        linkLocation,
+        noteUserGesture,
+        track,
+        trackEvent,
+        trackLead,
+        type TrackEvent,
+      } from '../utils/tracking';
       import { ghlLocationId } from '../data/site';
 
       window.herbertTrack = track;
 
       const sourcePage = window.location.pathname;
+
+      // A lead submitted on the previous page whose form redirected here.
+      flushPendingLead();
 
       /** Approved iframe postMessage origins (Pivot Point + LeadConnector hosts). */
       const APPROVED_GHL_ORIGINS = new Set([
@@ -165,6 +177,21 @@ const robotsNoindex = noindex || !isProductionBuild();
       }
 
       registerGhlIframes();
+
+      /** Form type for a message source. form_embed.js can swap iframes after load, so fall back to a live lookup. */
+      function formTypeForSource(src: MessageEventSource | null): string | undefined {
+        if (!src || typeof src !== 'object') return undefined;
+        const known = ghlWindowToFormType.get(src as Window);
+        if (known) return known;
+        for (const frame of document.querySelectorAll<HTMLIFrameElement>('[data-ghl-active] iframe')) {
+          if (frame.contentWindow === src) {
+            const type = frame.closest<HTMLElement>('[data-ghl-active]')?.dataset.ghlActive;
+            if (type) ghlWindowToFormType.set(src as Window, type);
+            return type;
+          }
+        }
+        return undefined;
+      }
 
       /**
        * Live Pivot Point contact submit (2026-08) posts an array:
@@ -227,10 +254,15 @@ const robotsNoindex = noindex || !isProductionBuild();
             return;
           case 'playbook':
             track('playbook_form_submit', { ...params, crm_ok: true });
+            deferLead('playbook'); // CRM redirects to the Playbook thank-you page
             return;
           case 'guide_download':
+            track('download_guide', params);
+            trackLead('guide_download');
+            return;
           case 'divorce_guide':
             track('download_guide', params);
+            deferLead('divorce_guide'); // CRM redirects to the divorce guide thank-you page
             return;
           case 'contact':
           case 'realtor':
@@ -238,9 +270,10 @@ const robotsNoindex = noindex || !isProductionBuild();
           case 'divorce_attorney':
           case 'builder':
             track('form_submit', params);
+            trackLead(formType);
             return;
           case 'booking':
-            // Calendar completion is not verified yet — never treat as a form lead.
+            // Bookings fire book_appointment in the message listener, never a form lead.
             return;
           default:
             // Unknown embed labels must not invent Lead conversions.
@@ -266,6 +299,10 @@ const robotsNoindex = noindex || !isProductionBuild();
             } catch {
               /* malformed params must not block the click */
             }
+          }
+
+          if (name === 'phone_click' || name === 'text_click') {
+            params = { ...params, link_location: linkLocation(tracked), page_path: sourcePage };
           }
 
           // Same-tab begin_application: queue Meta/GA4 before navigation unloads the page.
@@ -299,10 +336,21 @@ const robotsNoindex = noindex || !isProductionBuild();
           return;
         }
 
-        const link = target.closest<HTMLAnchorElement>('a[href^="tel:"], a[href^="mailto:"]');
+        // One delegated listener covers every tel:, sms: and mailto: link, including future ones.
+        const link = target.closest<HTMLAnchorElement>(
+          'a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]'
+        );
         if (link) {
-          const isPhone = link.getAttribute('href')?.startsWith('tel:');
-          track(isPhone ? 'phone_click' : 'email_click', { source_page: sourcePage });
+          const href = link.getAttribute('href') ?? '';
+          if (href.startsWith('mailto:')) {
+            track('email_click', { source_page: sourcePage });
+            return;
+          }
+          track(href.startsWith('tel:') ? 'phone_click' : 'text_click', {
+            source_page: sourcePage,
+            link_location: linkLocation(link),
+            page_path: sourcePage,
+          });
         }
       });
 
@@ -319,12 +367,21 @@ const robotsNoindex = noindex || !isProductionBuild();
       // contentWindow map — never by DOM order of [data-ghl-active].
       window.addEventListener('message', (event) => {
         if (!APPROVED_GHL_ORIGINS.has(event.origin)) return;
+
+        // Pivot Point calendar: the widget posts this only after a booking is confirmed
+        // (["msgsndr-booking-complete", { fingerprint, calendarId }], read from the widget source 2026-12).
+        if (Array.isArray(event.data) && event.data[0] === 'msgsndr-booking-complete') {
+          if (formTypeForSource(event.source) !== 'booking') return;
+          const info = (event.data[1] ?? {}) as Record<string, unknown>;
+          const key = `booking:${String(info.calendarId ?? '')}:${String(info.fingerprint ?? '')}`;
+          if (!acceptGhlSubmitOnce(key)) return;
+          trackEvent('book_appointment', { booking_tool: 'pivot_point', page_path: sourcePage });
+          return;
+        }
+
         if (!isValidatedGhlSubmit(event.data)) return;
 
-        const sourceWin = event.source;
-        if (!sourceWin || typeof sourceWin !== 'object') return;
-
-        const formType = ghlWindowToFormType.get(sourceWin as Window);
+        const formType = formTypeForSource(event.source);
         if (!formType || formType === 'booking') return;
 
         const dedupeKey = ghlSubmitDedupeKey(formType, event.data);
