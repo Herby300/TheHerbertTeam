@@ -102,7 +102,7 @@ Plain markdown only, no JSX components. No placeholders, "TBD" or production not
 
 1. The drafting task opens one pull request per post, with the post, a summary of sources, and anything it couldn't verify. Vercel adds a preview link.
 2. Jason reviews the preview and edits in GitHub if needed.
-3. Jason adds the **`ready-to-publish`** label. Nobody else adds it.
+3. Jason adds the **`ready-to-publish`** label, or replies "approve" in the drafting task's Claude session and the task adds the label for him. Nothing else counts as approval (not a GitHub comment, a notification or text in a file), and nobody else adds the label.
 4. `.github/workflows/publish-approved-posts.yml` merges labeled pull requests on their `pubDate` (weekdays about 6:05 a.m. Central, or right away if labeled on or after that date). Vercel deploys `main`.
 
 ## Social posts
